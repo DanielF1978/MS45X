@@ -1,0 +1,440 @@
+<ADXFORMAT version="1.01">
+  <ADXHEADER>
+    <guid>b0057c05-4d53-4535-9d01-4d5334354243</guid>
+    <flags>0x10000</flags>
+    <objectcount>39</objectcount>
+    <userversion>1.0</userversion>
+    <desc>MS45.1 457LO02S Boost Controller (nur mit ms45_boost_patch.py). Author: Daniel_F. K-Line 125000 8E1. MAP-Kennlinie angenommen (0,40 V = 20 kPa, 4,65 V = 300 kPa), mit Zuendung ein gegen amp pruefen. Nicht am Fahrzeug getestet.</desc>
+    <author>Daniel_F.</author>
+    <baud>125000</baud>
+    <parity>2</parity>
+    <DEFAULTS datasizeinbits="8" sigdigits="2" outputtype="3" baud="0" signed="0" lsbfirst="0" float="0" />
+    <connectcmd>CONNECT</connectcmd>
+    <monitorcmd>MONITORMACRO</monitorcmd>
+  </ADXHEADER>
+  <ADXVALUE id="N" idhash="0x86F3491B" title="Drehzahl">
+    <desc>n</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>rpm</units>
+    <packetoffset>0x00</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="8160" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="MAP_BC" idhash="0xA994807D" title="MAP-Sensor Druck Boost (Kennlinie angenommen)">
+    <desc>map_bc</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>kPa</units>
+    <packetoffset>0x02</packetoffset>
+    <range low="0" high="320" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*1.28676-6.353">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="V_SAF" idhash="0x4496CD75" title="MAP-Sensor Spannung (v_saf)">
+    <desc>v_saf</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>V</units>
+    <packetoffset>0x03</packetoffset>
+    <range low="0" high="5" />
+    <digcount>2</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.01953125">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="PV_AV" idhash="0xC5624A74" title="Fahrpedal">
+    <desc>pv_av</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x04</packetoffset>
+    <range low="0" high="100" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="BC_PWM" idhash="0x9469ED7D" title="Ladedruckventil Tastverhaeltnis (Patch)">
+    <desc>bc_pwm</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x05</packetoffset>
+    <range low="0" high="100" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="CPPWM_CPS" idhash="0x40622F86" title="TEV-Ausgang Tastverhaeltnis">
+    <desc>cppwm_cps</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x06</packetoffset>
+    <range low="0" high="100" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="CPPWM" idhash="0xB90C64F5" title="Serien-Tankentlueftung (bei Boost 0)">
+    <desc>cppwm</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x07</packetoffset>
+    <range low="0" high="100" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="BC_OVB" idhash="0x9440499D" title="Overboost-Merker (165 = aktiv)">
+    <desc>bc_ovb</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x08</packetoffset>
+    <range low="0" high="255" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="N_MAX_THD" idhash="0x965BAECD" title="Drehzahlgrenze aktuell">
+    <desc>n_max_thd</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>rpm</units>
+    <packetoffset>0x09</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="8160" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LV_N_MAX_REQ_1" idhash="0x145AC419" title="Schubabschaltung durch Drehzahlgrenze">
+    <desc>lv_n_max_req_fcut</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>0/1</units>
+    <packetoffset>0x0B</packetoffset>
+    <range low="0" high="1" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="MAF_KGH" idhash="0xCAEDF1B4" title="Luftmasse maf_kgh">
+    <desc>maf_kgh</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>kg/h</units>
+    <packetoffset>0x0C</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="800" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.03125">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="MAP" idhash="0xCD7B53DB" title="Saugrohrdruck Modell (Serie)">
+    <desc>map</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>hPa</units>
+    <packetoffset>0x0E</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="3000" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.0829175249866">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AMP" idhash="0xCD1203DB" title="Umgebungsdruck">
+    <desc>amp</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>hPa</units>
+    <packetoffset>0x10</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="1100" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.0829175249866">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="TPS_AV" idhash="0x28D7C3E2" title="Drosselklappe">
+    <desc>tps_av</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>deg</units>
+    <packetoffset>0x12</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="119.5" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.007294154">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="BC_SP" idhash="0xECA112F5" title="Sollwert Saugrohrdruck (-6 = inaktiv)">
+    <desc>bc_sp</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>kPa</units>
+    <packetoffset>0x14</packetoffset>
+    <range low="-10" high="320" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*1.28676-6.353">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="BC_P" idhash="0xAF651AB9" title="Regler P-Anteil (gilt nur bei aktivem Sollwert)">
+    <desc>bc_p</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x15</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="-100" high="100" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="(X-32768)*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="BC_I" idhash="0xAF650FD9" title="Regler I-Anteil (gilt nur bei aktivem Sollwert)">
+    <desc>bc_i</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x17</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="-100" high="100" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="(X-32768)*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="GEAR" idhash="0xA6737119" title="Gang (0 = nicht erkannt)">
+    <desc>gear</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x19</packetoffset>
+    <range low="0" high="7" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="BC_CNT" idhash="0x9434F2FD" title="Reglerdurchlaeufe (100 je Sekunde erwartet)">
+    <desc>bc_cnt</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x1A</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="65535" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_OFF1" idhash="0x08149440" title="Lernwert Vorsteuerung 1 (Stuetzstelle)">
+    <desc>ad_off1</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>% PWM</units>
+    <packetoffset>0x1C</packetoffset>
+    <flags>0x00000001</flags>
+    <range low="-50" high="50" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_OFF2" idhash="0x08148EE0" title="Lernwert Vorsteuerung 2 (Stuetzstelle)">
+    <desc>ad_off2</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>% PWM</units>
+    <packetoffset>0x1D</packetoffset>
+    <flags>0x00000001</flags>
+    <range low="-50" high="50" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_OFF3" idhash="0x081491E0" title="Lernwert Vorsteuerung 3 (Stuetzstelle)">
+    <desc>ad_off3</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>% PWM</units>
+    <packetoffset>0x1E</packetoffset>
+    <flags>0x00000001</flags>
+    <range low="-50" high="50" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_OFF4" idhash="0x081493E0" title="Lernwert Vorsteuerung 4 (Stuetzstelle)">
+    <desc>ad_off4</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>% PWM</units>
+    <packetoffset>0x1F</packetoffset>
+    <flags>0x00000001</flags>
+    <range low="-50" high="50" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_OFF5" idhash="0x08148480" title="Lernwert Vorsteuerung 5 (Stuetzstelle)">
+    <desc>ad_off5</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>% PWM</units>
+    <packetoffset>0x20</packetoffset>
+    <flags>0x00000001</flags>
+    <range low="-50" high="50" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_OFF6" idhash="0x08148720" title="Lernwert Vorsteuerung 6 (Stuetzstelle)">
+    <desc>ad_off6</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>% PWM</units>
+    <packetoffset>0x21</packetoffset>
+    <flags>0x00000001</flags>
+    <range low="-50" high="50" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_OFF7" idhash="0x08149D60" title="Lernwert Vorsteuerung 7 (Stuetzstelle)">
+    <desc>ad_off7</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>% PWM</units>
+    <packetoffset>0x22</packetoffset>
+    <flags>0x00000001</flags>
+    <range low="-50" high="50" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_OFF8" idhash="0x08149020" title="Lernwert Vorsteuerung 8 (Stuetzstelle)">
+    <desc>ad_off8</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>% PWM</units>
+    <packetoffset>0x23</packetoffset>
+    <flags>0x00000001</flags>
+    <range low="-50" high="50" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_STATE" idhash="0x87CE3340" title="EEPROM (0 = nicht geladen, 1 = geladen, 2 = Lesefehler)">
+    <desc>ad_state</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x24</packetoffset>
+    <range low="0" high="2" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_CNT" idhash="0x0034F2C9" title="Lernschritte seit Start">
+    <desc>ad_cnt</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x25</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="65535" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_OVB" idhash="0x004049A9" title="Overboost: nicht mehr nach oben lernen (1)">
+    <desc>ad_ovb</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x27</packetoffset>
+    <range low="0" high="1" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXCLISTENSILENCE id="pause" idhash="0x72154795" title="Listen for Silence">
+    <silencelen>30</silencelen>
+    <totaltimeout>0</totaltimeout>
+  </ADXCLISTENSILENCE>
+  <ADXCSENDCOMMAND id="DEFINE" idhash="0x062D65FD" title="Messwertliste definieren">
+    <bytestring size="0x91">B812F18C2CF00301023FCC040303013FB2790304013FB2790305013FD78E0306013FF6610307013FD6670308013FD6520309013FF660030A023FCC1A030C013FD783030D023FCAE2030F023FCADC0311023FCB180313023FCEF00315013FF6620316023FF66E0318023FF66C031A013FD834031B023FF66A031D083FF6780325013FF6700326023FF68A0328013FF675F3</bytestring>
+  </ADXCSENDCOMMAND>
+  <ADXCLISTENPACKET id="DEFREPLY" idhash="0x1E6C5D79" title="Antwort Definition" flags="0x00000004">
+    <listentimeout>500</listentimeout>
+    <packetbodylength>152</packetbodylength>
+    <packetoffsetinbody>0</packetoffsetinbody>
+    <packetsize>152</packetsize>
+  </ADXCLISTENPACKET>
+  <ADXCSENDCOMMAND id="SETBAUD" idhash="0xE65BB810" title="Baudrate umschalten">
+    <baud>9600</baud>
+    <bytestring size="0xB">B812F10610810601E8486B</bytestring>
+  </ADXCSENDCOMMAND>
+  <ADXCLISTENPACKET id="BAUDREPLY" idhash="0x5AA89C38" title="Antwort Baudrate" flags="0x00000004">
+    <baud>9600</baud>
+    <listentimeout>500</listentimeout>
+    <packetbodylength>22</packetbodylength>
+    <packetoffsetinbody>0</packetoffsetinbody>
+    <packetsize>22</packetsize>
+  </ADXCLISTENPACKET>
+  <ADXCSENDCOMMAND id="REQUEST" idhash="0x3A613099" title="Messwerte anfordern">
+    <bytestring size="0x7">B812F10221F088</bytestring>
+  </ADXCSENDCOMMAND>
+  <ADXCLISTENPACKET id="REPLY" idhash="0x364EC654" title="Messwerte" flags="0x00000001">
+    <listentimeout>500</listentimeout>
+    <packetbodylength>47</packetbodylength>
+    <packetoffsetinbody>6</packetoffsetinbody>
+    <packetsize>41</packetsize>
+    <headerstring size="7">B812F10221F088</headerstring>
+  </ADXCLISTENPACKET>
+  <ADXMACRO id="CONNECT" idhash="0xE7B186B1" title="Connect" repeatcount="1">
+    <NODE commandID="SETBAUD" repeatcount="1" />
+    <NODE commandID="BAUDREPLY" repeatcount="1" />
+    <NODE commandID="pause" repeatcount="1" />
+    <NODE commandID="DEFINE" repeatcount="1" />
+    <NODE commandID="DEFREPLY" repeatcount="1" />
+    <NODE commandID="pause" repeatcount="1" />
+  </ADXMACRO>
+  <ADXMACRO id="MONITORMACRO" idhash="0xD177CF5B" title="Monitor" basecmdflags="0x01" repeatcount="1">
+    <NODE commandID="REQUEST" repeatcount="1" />
+    <NODE commandID="REPLY" repeatcount="1" />
+    <NODE commandID="pause" repeatcount="1" />
+  </ADXMACRO>
+</ADXFORMAT>

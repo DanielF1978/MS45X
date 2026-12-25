@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MS45X001 Tune Tester</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 12px}
+#drop{border:3px dashed #888;border-radius:12px;padding:36px;text-align:center}
+.box{border-radius:10px;padding:12px 16px;margin:12px 0;color:#fff}
+.ok{background:#1b7f3b}.err{background:#b3261e}.warn{background:#9a6700}
+h1{clear:none}.lang{float:right}.lang button{padding:4px 10px;font-size:14px}.lang button[aria-pressed=true]{font-weight:700;background:#222;color:#fff}
+table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #ccc;padding:4px 6px}
+</style></head><body>
+<div class="lang"><button type="button" data-l="de">DE</button> <button type="button" data-l="en">EN</button></div>
+<h1 id="h">MS45X001 Tune Tester</h1>
+<p id="intro">Vor jedem Flashen: die Tune-Datei (116 kB) hier hineinziehen. Die Datei bleibt auf diesem Rechner.</p>
+<div id="drop"><span id="dt">Datei hierher ziehen oder</span> <button type="button" id="pick">Datei wählen</button><input type="file" id="f" hidden></div>
+<div id="out"></div>
+<script>
+function check(d,lang){
+  const E=[],W=[],S=[],t=(de,en)=>lang==='en'?en:de;
+  if(d.length!==0x1D000) return {E:[t('Falsche Dateigröße ('+d.length+' Byte). Erwartet: Tune mit 118784 Byte, nicht die Flash- oder MPC-Datei.','Wrong file size ('+d.length+' bytes). Expected: a tune of 118784 bytes, not the flash or MPC file.')],W,S,set:null};
+  const magic=String.fromCharCode(...d.slice(0x16400,0x16408));
+  const set=magic==='MS45X1S2'?'Standard':magic==='MS45X1E2'?'Extended':null;
+  if(!set) return {E:[magic==='MS45X1S1'||magic==='MS45X1E1'?t('Tune aus dem früheren MS45X001-Stand. Passt nicht zum neuen Programm: neue Tunes verwenden.','Tune from an earlier MS45X001 build. It does not match the new program: use new tunes.'):t('Kein MS45X001-Tune (z.B. Serien-Tune). Nicht auf das MS45X001-Programm flashen.','Not an MS45X001 tune (e.g. a stock tune). Do not flash it onto the MS45X001 program.')],W,S,set};
+  const ext=set==='Extended',c=o=>d[o];
+  if(c(0x4A25)!==0) E.push(t('lc_var_bn2000 ist nicht 0: die Zusatzfunktionen brauchen diesen Speicher.','lc_var_bn2000 is not 0: the added functions need this memory.'));
+  const R=[[0x15710,2,t('c_conf_load (Lastquelle)','c_conf_load (load source)')],[0x15700,3,t('c_conf_knk_mil (MIL Klopfleuchte)','c_conf_knk_mil (MIL knock light)')],[0x15900,3,t('c_conf_icl_led (M3-LEDs)','c_conf_icl_led (M3 LEDs)')],[0x15500,1,'c_igc_mode'],[0x15520,1,'c_igl_mode'],[0x15A00,2,'c_conf_lc'],[0x15A01,2,'c_conf_lc_lim'],[0x15A08,2,'c_conf_nls'],[0x15A09,2,'c_conf_nls_lim'],[0x15A1A,1,'c_conf_ral'],[0x15A21,2,'c_conf_ral_lim'],[0x15A24,1,'c_nls_mode'],[0x15A26,1,'c_ral_mode'],[0x15A29,1,'c_diag_off_lambda'],[0x15A2A,1,'c_e85_on'],[0x15603,1,'c_conf_lpg'],[0x15D00,1,'c_conf_ff'],[0x1561,5,'c_conf_cat'],[0x16100,1,'c_isa_off'],[0x16B00,2,t('c_conf_zg (Zwischengas)','c_conf_zg (rev matching)')],[0x16504,1,'c_lpg_iga_conf'],[0x1650C,1,'c_lpg_cam_conf'],[0x16804,1,'c_ff_iga_conf']];
+  if(ext) R.push([0x15742,2,'c_map_inj_conf'],[0x15743,2,'c_hfm_inj_conf'],[0x15750,1,'c_flt_cut_conf'],[0x15800,2,t('c_conf_bc (Ladedruckregler)','c_conf_bc (boost controller)')],[0x15860,2,'c_bc_ad_conf'],[0x15C00,2,'c_conf_mon'],[0x16102,1,'c_hfm_type']);
+  for(const [o,max,n] of R){S.push([n,c(o)]); if(c(o)>max) E.push(n+' = '+c(o)+t(' ist ungültig (0 bis ',' is invalid (0 to ')+max+').');}
+  if(c(0x15520)===1&&((c(0x15A00)&&c(0x15A01)===0)||(c(0x15A08)&&c(0x15A09)===0)||(c(0x15A1A)&&c(0x15A21)===0))) E.push(t('Zündausblendung am Begrenzer (c_igl_mode = 1): LC/NLS/RAL nur mit Begrenzerart 1 oder 2, nicht 0.','Ignition cut at the limiter (c_igl_mode = 1): LC/NLS/RAL only with limiter type 1 or 2, not 0.'));
+  if(c(0x15A2A)===1&&c(0x15D00)!==1&&(c(0x15A00)|c(0x15A08)|c(0x15A1A))) W.push(t('c_e85_on = 1, aber Flex Fuel (c_conf_ff) ist aus: ohne Wirkung.','c_e85_on = 1 but flex fuel (c_conf_ff) is off: no effect.'));
+  if(c(0x15A00)||c(0x15A08)||c(0x15A1A)) W.push(t('LC/NLS/RAL ein: währenddessen sind Aussetzer-/Zündungsüberwachung und Lambdaregelung aus. Nur abgesperrtes Gelände.','LC/NLS/RAL on: misfire/ignition monitoring and lambda control are off while active. Closed course only.'));
+  if(c(0x16101)!==0) E.push(t('Reservierter Speicher (0x16101) ist nicht 0.','Reserved memory (0x16101) is not 0.'));
+  if(c(0x16B00)===1||c(0x16B00)===2) W.push(t('Zwischengas ein: Gangfaktoren c_zg_ratio_* sind Schätzwerte, vorher am Fahrzeug prüfen.','Rev matching on: the gear factors c_zg_ratio_* are estimates, verify them in the vehicle first.'));
+  if(c(0x15603)===1) W.push(t('LPG: Zündkennfelder und VANOS-Kurven sind Kopien der Benzinwerte, für LPG am Prüfstand abstimmen.','LPG: ignition maps and VANOS curves are copies of the petrol values, calibrate them for LPG on a dyno.'));
+  if(c(0x15D00)===1&&c(0x16804)===1) W.push(t('Flex Fuel: E100-Zündkennfelder sind gerechnete Startwerte, vor hoher Last am Prüfstand abstimmen.','Flex fuel: the E100 ignition maps are calculated starting values, calibrate on a dyno before high load.'));
+  const mask=(d[0x1560C]|d[0x1560D]|d[0x1560E]|d[0x1560F]);
+  if(c(0x15603)===1&&(c(0x15600)>22||!mask)) W.push(t('LPG ein, aber Flag-Eingang nicht eingestellt (c_lpg_port_idx / c_lpg_port_mask).','LPG on but the flag input is not set (c_lpg_port_idx / c_lpg_port_mask).'));
+  if(ext){
+    const load=c(0x15710),m=c(0x15742),h=c(0x15743),bc=c(0x15800);
+    if((m&&load!==1)||(h&&load!==0)) W.push(t('Messwert-Einspritzlast gewählt, die nicht zur Lastquelle passt (ohne Wirkung).','Measured injection load selected that does not match the load source (no effect).'));
+    if(bc){
+      if(!((load===1&&m)||(load===0&&h))) E.push(t('Ladedruckregler ein ohne gemessene Einspritzlast (c_map_inj_conf bzw. c_hfm_inj_conf): zu mager.','Boost controller on without measured injection load (c_map_inj_conf or c_hfm_inj_conf): too lean.'));
+      if(load===0&&c(0x16102)!==1) E.push(t('Ladedruckregler mit Serien-HFM: nicht zulässig (RS4-HFM mit c_hfm_type = 1 oder MAP verwenden).','Boost controller with the stock HFM is not allowed (use the RS4 HFM with c_hfm_type = 1, or MAP).'));
+      if(c(0x15750)!==1) E.push(t('Ladedruckregler ohne Schubschnitt bei Sensorausfall (c_flt_cut_conf muss 1 sein).','Boost controller without fuel cut on sensor failure (c_flt_cut_conf must be 1).'));
+      if(bc===2&&!c(0x15C00)) W.push(t('Ladedruckregelung ohne MAP-Überwachung (c_conf_mon).','Closed-loop boost control without MAP monitoring (c_conf_mon).'));
+      W.push(t('Ladedruck: Zündung, Lambda, Momentenmodell und Grenzwerte müssen abgestimmt sein. Das kann dieser Tester nicht beurteilen.','Boost: ignition, lambda, torque model and limits must be calibrated. This tester cannot judge that.'));
+    }
+  }
+  if(c(0x16100)===1) W.push(t('Leerlaufsteller aus: Ersatz-Startwerte stammen von einem Motor, Kaltstart prüfen.','Idle actuator off: the replacement starting values come from a single engine, check cold start.'));
+  if(c(0x16102)===1&&ext) W.push(t('c_hfm_type = 1: nur mit verbautem RS4-HFM richtig.','c_hfm_type = 1: only correct with an RS4 HFM fitted.'));
+  if(c(0x15710)===1) W.push(t('Lastquelle MAP: Sensorkennlinie (c_map_gain, c_map_ofs) passend zum Sensor?','Load source MAP: does the sensor scaling (c_map_gain, c_map_ofs) match the sensor?'));
+  return {E,W,S,set};
+}
+if(typeof document!=='undefined'){
+  const out=document.getElementById('out');
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const T={de:{h:'MS45X001 Tune Tester',intro:'Vor jedem Flashen: die Tune-Datei (116 kB) hier hineinziehen. Die Datei bleibt auf diesem Rechner.',dt:'Datei hierher ziehen oder',pick:'Datei wählen',no:'NICHT FLASHEN: ',note:'Hinweis: ',ok:s=>'Keine Regelverletzung. Nur zum '+s+'-Programm flashen. (Kennfeldwerte werden nicht bewertet.)'},
+    en:{h:'MS45X001 Tune Tester',intro:'Before every flash: drop the tune file (116 kB) here. The file stays on this computer.',dt:'Drop the file here or',pick:'Choose file',no:'DO NOT FLASH: ',note:'Note: ',ok:s=>'No rule violation. Flash only with the '+s+' program. (Map values are not checked.)'}};
+  let lang='de',name='',data=null;
+  try{lang=localStorage.getItem('ms45lang')||((navigator.language||'').startsWith('de')?'de':'en');}catch(e){}
+  if(!T[lang]) lang='de';
+  function render(){
+    if(!data) return;
+    const r=check(data,lang),l=T[lang];
+    let h='<h2>'+esc(name)+(r.set?' — '+r.set:'')+'</h2>';
+    r.E.forEach(e=>h+='<div class="box err">'+l.no+esc(e)+'</div>');
+    r.W.forEach(e=>h+='<div class="box warn">'+l.note+esc(e)+'</div>');
+    if(!r.E.length) h+='<div class="box ok">'+esc(l.ok(r.set))+'</div>';
+    if(r.S.length) h+='<table>'+r.S.map(x=>'<tr><td>'+esc(x[0])+'</td><td>'+x[1]+'</td></tr>').join('')+'</table>';
+    out.innerHTML=h;
+  }
+  function setLang(x){
+    lang=x;document.documentElement.lang=x;
+    try{localStorage.setItem('ms45lang',x);}catch(e){}
+    for(const id of ['h','intro','dt','pick']) document.getElementById(id).textContent=T[x][id];
+    document.title=T[x].h;
+    document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===x));
+    render();
+  }
+  async function show(file){ if(!file) return; name=file.name; data=new Uint8Array(await file.arrayBuffer()); render(); }
+  const d=document.getElementById('drop'),f=document.getElementById('f');
+  d.ondragover=e=>e.preventDefault(); d.ondrop=e=>{e.preventDefault();show(e.dataTransfer.files[0])};
+  document.getElementById('pick').onclick=()=>f.click();
+  f.onchange=e=>show(e.target.files[0]);
+  document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+  setLang(lang);
+}
+if(typeof module!=='undefined') module.exports=check;
+</script></body></html>

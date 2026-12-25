@@ -1,0 +1,9 @@
+#define C_ISA_OFF   0x16100
+#define C_AMT_PRIO  0x16101
+#define C_HFM_TYPE  0x16102
+#define C_DIAG_BIG  0x16104
+#define T_PV        0x16108
+#define T_MT        0x16000
+#define T_AT        0x16080
+#define T_HFM       0x16200
+#define C_MAGIC     0x16400

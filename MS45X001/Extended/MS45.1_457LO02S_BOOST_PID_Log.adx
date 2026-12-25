@@ -1,0 +1,1171 @@
+<ADXFORMAT version="1.01">
+  <ADXHEADER>
+    <guid>c1d5e7a9-4d53-4535-9d02-4d5334354250</guid>
+    <flags>0x10000</flags>
+    <objectcount>87</objectcount>
+    <userversion>1.0</userversion>
+    <desc>MS45.1 457LO02S Boost PID Logger (nur mit ms45_boost_patch.py). K-Line 125000 8E1. MAP-Kennlinie angenommen (0,40 V = 20 kPa, 4,65 V = 300 kPa), mit Zuendung ein gegen Umgebungsdruck pruefen. Nicht am Fahrzeug getestet.</desc>
+    <author>Daniel_F.</author>
+    <baud>125000</baud>
+    <parity>2</parity>
+    <DEFAULTS datasizeinbits="8" sigdigits="2" outputtype="3" baud="0" signed="0" lsbfirst="0" float="0" />
+    <connectcmd>CONNECT</connectcmd>
+    <monitorcmd>MONITORMACRO</monitorcmd>
+  </ADXHEADER>
+  <ADXVALUE id="N" idhash="0x86F3491B" title="Drehzahl">
+    <desc>n</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>rpm</units>
+    <packetoffset>0x1D</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="8160" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="MAP_BC" idhash="0xA994807D" title="MAP-Sensor Druck Boost (Kennlinie angenommen)">
+    <desc>map_bc</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>kPa</units>
+    <packetoffset>0x00</packetoffset>
+    <range low="0" high="320" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*1.28676-6.353">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="V_SAF" idhash="0x4496CD75" title="MAP-Sensor Spannung (v_saf)">
+    <desc>v_saf</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>V</units>
+    <packetoffset>0x00</packetoffset>
+    <range low="0" high="5" />
+    <digcount>2</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.01953125">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="PV_AV" idhash="0xC5624A74" title="Fahrpedal">
+    <desc>pv_av</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x37</packetoffset>
+    <range low="0" high="100" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="BC_PWM" idhash="0x9469ED7D" title="Ladedruckventil Tastverhaeltnis (Patch)">
+    <desc>bc_pwm</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x4A</packetoffset>
+    <range low="0" high="100" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="CPPWM_CPS" idhash="0x40622F86" title="TEV-Ausgang Tastverhaeltnis">
+    <desc>cppwm_cps</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x35</packetoffset>
+    <range low="0" high="100" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="CPPWM" idhash="0xB90C64F5" title="Serien-Tankentlueftung (bei Boost 0)">
+    <desc>cppwm</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x34</packetoffset>
+    <range low="0" high="100" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="BC_OVB" idhash="0x9440499D" title="Overboost-Merker (165 = aktiv)">
+    <desc>bc_ovb</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x49</packetoffset>
+    <range low="0" high="255" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="N_MAX_THD" idhash="0x965BAECD" title="Drehzahlgrenze aktuell">
+    <desc>n_max_thd</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>rpm</units>
+    <packetoffset>0x1F</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="8160" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LV_N_MAX_REQ_1" idhash="0x145AC419" title="Schubabschaltung durch Drehzahlgrenze">
+    <desc>lv_n_max_req_fcut</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>0/1</units>
+    <packetoffset>0x36</packetoffset>
+    <range low="0" high="1" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="MAF_KGH" idhash="0xCAEDF1B4" title="Luftmasse maf_kgh">
+    <desc>maf_kgh</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>kg/h</units>
+    <packetoffset>0x19</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="800" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.03125">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="MAP" idhash="0xCD7B53DB" title="Saugrohrdruck Modell (Serie)">
+    <desc>map</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>hPa</units>
+    <packetoffset>0x13</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="3000" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.0829175249866">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AMP" idhash="0xCD1203DB" title="Umgebungsdruck">
+    <desc>amp</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>hPa</units>
+    <packetoffset>0x1B</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="1100" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.0829175249866">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="TPS_AV" idhash="0x28D7C3E2" title="Drosselklappe">
+    <desc>tps_av</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>deg</units>
+    <packetoffset>0x30</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="119.5" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.007294154">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="BC_SP" idhash="0xECA112F5" title="Sollwert Saugrohrdruck (-6 = inaktiv)">
+    <desc>bc_sp</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>kPa</units>
+    <packetoffset>0x4B</packetoffset>
+    <range low="-10" high="320" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*1.28676-6.353">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="BC_P" idhash="0xAF651AB9" title="Regler P-Anteil (gilt nur bei aktivem Sollwert)">
+    <desc>bc_p</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x50</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="-100" high="100" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="(X-32768)*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="BC_I" idhash="0xAF650FD9" title="Regler I-Anteil (gilt nur bei aktivem Sollwert)">
+    <desc>bc_i</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x4E</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="-100" high="100" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="(X-32768)*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="GEAR" idhash="0xA6737119" title="Gang (0 = nicht erkannt)">
+    <desc>gear</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x3A</packetoffset>
+    <range low="0" high="7" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="BC_CNT" idhash="0x9434F2FD" title="Reglerdurchlaeufe (100 je Sekunde erwartet)">
+    <desc>bc_cnt</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x4C</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="65535" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_OFF1" idhash="0x08149440" title="Lernwert Vorsteuerung 1 (Stuetzstelle)">
+    <desc>ad_off1</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>% PWM</units>
+    <packetoffset>0x5A</packetoffset>
+    <flags>0x00000001</flags>
+    <range low="-50" high="50" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_OFF2" idhash="0x08148EE0" title="Lernwert Vorsteuerung 2 (Stuetzstelle)">
+    <desc>ad_off2</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>% PWM</units>
+    <packetoffset>0x5B</packetoffset>
+    <flags>0x00000001</flags>
+    <range low="-50" high="50" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_OFF3" idhash="0x081491E0" title="Lernwert Vorsteuerung 3 (Stuetzstelle)">
+    <desc>ad_off3</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>% PWM</units>
+    <packetoffset>0x5C</packetoffset>
+    <flags>0x00000001</flags>
+    <range low="-50" high="50" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_OFF4" idhash="0x081493E0" title="Lernwert Vorsteuerung 4 (Stuetzstelle)">
+    <desc>ad_off4</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>% PWM</units>
+    <packetoffset>0x5D</packetoffset>
+    <flags>0x00000001</flags>
+    <range low="-50" high="50" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_OFF5" idhash="0x08148480" title="Lernwert Vorsteuerung 5 (Stuetzstelle)">
+    <desc>ad_off5</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>% PWM</units>
+    <packetoffset>0x5E</packetoffset>
+    <flags>0x00000001</flags>
+    <range low="-50" high="50" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_OFF6" idhash="0x08148720" title="Lernwert Vorsteuerung 6 (Stuetzstelle)">
+    <desc>ad_off6</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>% PWM</units>
+    <packetoffset>0x5F</packetoffset>
+    <flags>0x00000001</flags>
+    <range low="-50" high="50" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_OFF7" idhash="0x08149D60" title="Lernwert Vorsteuerung 7 (Stuetzstelle)">
+    <desc>ad_off7</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>% PWM</units>
+    <packetoffset>0x60</packetoffset>
+    <flags>0x00000001</flags>
+    <range low="-50" high="50" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_OFF8" idhash="0x08149020" title="Lernwert Vorsteuerung 8 (Stuetzstelle)">
+    <desc>ad_off8</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>% PWM</units>
+    <packetoffset>0x61</packetoffset>
+    <flags>0x00000001</flags>
+    <range low="-50" high="50" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_STATE" idhash="0x87CE3340" title="EEPROM (0 = nicht geladen, 1 = geladen, 2 = Lesefehler)">
+    <desc>ad_state</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x52</packetoffset>
+    <range low="0" high="2" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_CNT" idhash="0x0034F2C9" title="Lernschritte seit Start">
+    <desc>ad_cnt</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x62</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="65535" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AD_OVB" idhash="0x004049A9" title="Overboost: nicht mehr nach oben lernen (1)">
+    <desc>ad_ovb</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x57</packetoffset>
+    <range low="0" high="1" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LAM1" idhash="0xAA783619" title="Lambda Ist Bank 1">
+    <desc>lam_bank_1.lam_up.lamb @0x3FBEFA</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>lambda</units>
+    <packetoffset>0x07</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0.6" high="1.4" />
+    <digcount>3</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.0009765625*X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LAMSP1" idhash="0xE0F253C9" title="Lambda Soll Bank 1">
+    <desc>lam_bank_1.lamb_sp.lamb_sp @0x3FBE40</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>lambda</units>
+    <packetoffset>0x03</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0.6" high="1.4" />
+    <digcount>3</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.0009765625*X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="STFT1" idhash="0xEFB06A55" title="Trim STFT Bank 1">
+    <desc>lam_bank_1.lam_up.ti_lam_cor @0x3FBE4E</desc>
+    <flags>0x00000001</flags>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x05</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="-30" high="30" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.0015258789*X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LTFT1" idhash="0x45B06A55" title="Trim LTFT multiplikativ Bank 1">
+    <desc>lam_bank_1.lam_ad.mff_ad_fac_mmv @0x3FBDD4</desc>
+    <flags>0x00000001</flags>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x01</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="-30" high="30" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.0015258789*X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LAM2" idhash="0xAA782CB9" title="Lambda Ist Bank 2">
+    <desc>lam_bank_2.lam_up.lamb @0x3FC432</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>lambda</units>
+    <packetoffset>0x0F</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0.6" high="1.4" />
+    <digcount>3</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.0009765625*X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LAMSP2" idhash="0xE0F24969" title="Lambda Soll Bank 2">
+    <desc>lam_bank_2.lamb_sp.lamb_sp @0x3FC378</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>lambda</units>
+    <packetoffset>0x0B</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0.6" high="1.4" />
+    <digcount>3</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.0009765625*X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="STFT2" idhash="0xEFB070F5" title="Trim STFT Bank 2">
+    <desc>lam_bank_2.lam_up.ti_lam_cor @0x3FC386</desc>
+    <flags>0x00000001</flags>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x0D</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="-30" high="30" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.0015258789*X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LTFT2" idhash="0x45B070F5" title="Trim LTFT multiplikativ Bank 2">
+    <desc>lam_bank_2.lam_ad.mff_ad_fac_mmv @0x3FC30C</desc>
+    <flags>0x00000001</flags>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x09</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="-30" high="30" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.0015258789*X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="IGA1" idhash="0xACF9E619" title="Zuendwinkel Zyl 1">
+    <desc>iga_igc[0] @0x3FD881</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>deg CRK</units>
+    <packetoffset>0x42</packetoffset>
+    <range low="-36" high="60" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.375*X-35.625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="KNK1" idhash="0xA0CD5219" title="Klopfruecknahme Zyl 1">
+    <desc>iga_knk[0] @0x3FCDDE</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>deg CRK</units>
+    <packetoffset>0x21</packetoffset>
+    <range low="-24" high="0" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.375*X-48">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="IGA2" idhash="0xACF9FCB9" title="Zuendwinkel Zyl 2">
+    <desc>iga_igc[4] @0x3FD885</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>deg CRK</units>
+    <packetoffset>0x46</packetoffset>
+    <range low="-36" high="60" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.375*X-35.625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="KNK2" idhash="0xA0CD48B9" title="Klopfruecknahme Zyl 2">
+    <desc>iga_knk[4] @0x3FCDE6</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>deg CRK</units>
+    <packetoffset>0x29</packetoffset>
+    <range low="-24" high="0" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.375*X-48">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="IGA3" idhash="0xACF9E3B9" title="Zuendwinkel Zyl 3">
+    <desc>iga_igc[2] @0x3FD883</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>deg CRK</units>
+    <packetoffset>0x44</packetoffset>
+    <range low="-36" high="60" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.375*X-35.625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="KNK3" idhash="0xA0CD57B9" title="Klopfruecknahme Zyl 3">
+    <desc>iga_knk[2] @0x3FCDE2</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>deg CRK</units>
+    <packetoffset>0x25</packetoffset>
+    <range low="-24" high="0" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.375*X-48">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="IGA4" idhash="0xACF9E1B9" title="Zuendwinkel Zyl 4">
+    <desc>iga_igc[5] @0x3FD886</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>deg CRK</units>
+    <packetoffset>0x47</packetoffset>
+    <range low="-36" high="60" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.375*X-35.625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="KNK4" idhash="0xA0CD55B9" title="Klopfruecknahme Zyl 4">
+    <desc>iga_knk[5] @0x3FCDE8</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>deg CRK</units>
+    <packetoffset>0x2B</packetoffset>
+    <range low="-24" high="0" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.375*X-48">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="IGA5" idhash="0xACF9F6D9" title="Zuendwinkel Zyl 5">
+    <desc>iga_igc[1] @0x3FD882</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>deg CRK</units>
+    <packetoffset>0x43</packetoffset>
+    <range low="-36" high="60" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.375*X-35.625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="KNK5" idhash="0xA0CD42D9" title="Klopfruecknahme Zyl 5">
+    <desc>iga_knk[1] @0x3FCDE0</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>deg CRK</units>
+    <packetoffset>0x23</packetoffset>
+    <range low="-24" high="0" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.375*X-48">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="IGA6" idhash="0xACF9F579" title="Zuendwinkel Zyl 6">
+    <desc>iga_igc[3] @0x3FD884</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>deg CRK</units>
+    <packetoffset>0x45</packetoffset>
+    <range low="-36" high="60" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.375*X-35.625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="KNK6" idhash="0xA0CD4179" title="Klopfruecknahme Zyl 6">
+    <desc>iga_knk[3] @0x3FCDE4</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>deg CRK</units>
+    <packetoffset>0x27</packetoffset>
+    <range low="-24" high="0" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.375*X-48">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="TI1" idhash="0xCD46F77B" title="Einspritzdauer Bank 1">
+    <desc>ti_hom_1 @0x3FCDF6</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>ms</units>
+    <packetoffset>0x2C</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="30" />
+    <digcount>2</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.004*X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="TI2" idhash="0xCD46EDDB" title="Einspritzdauer Bank 2">
+    <desc>ti_hom_2 @0x3FCDF8</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>ms</units>
+    <packetoffset>0x2E</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="30" />
+    <digcount>2</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.004*X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="TIA" idhash="0xCD46E75B" title="Ansauglufttemperatur">
+    <desc>tia @0x3FD7C4</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>deg C</units>
+    <packetoffset>0x39</packetoffset>
+    <range low="-48" high="143" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="0.75*X-48">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="TCO" idhash="0xCD46A91B" title="Kuehlmitteltemperatur">
+    <desc>tco @0x3FD7B8</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>deg C</units>
+    <packetoffset>0x38</packetoffset>
+    <range low="-48" high="143" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="0.75*X-48">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="VS" idhash="0xDE6A9030" title="Geschwindigkeit">
+    <desc>vs @0x3FD85B</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>km/h</units>
+    <packetoffset>0x41</packetoffset>
+    <range low="0" high="255" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="VB" idhash="0xDE6A9050" title="Batteriespannung">
+    <desc>vb @0x3FD84F</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>V</units>
+    <packetoffset>0x40</packetoffset>
+    <range low="6" high="18" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="0.10196078*X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="MAF" idhash="0xCD7B4C5B" title="Luftmasse je Hub">
+    <desc>maf @0x3FCAB8</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>mg/stk</units>
+    <packetoffset>0x11</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0" high="1389" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="0.021194781*X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="TQI" idhash="0xCD444ABB" title="Motormoment indiziert">
+    <desc>tqi_av @0x3FCF7C</desc>
+    <flags>0x00000001</flags>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>Nm</units>
+    <packetoffset>0x32</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="-100" high="450" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="0.03125*X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LV_CS" idhash="0x4761B075" title="Kupplungsschalter (Polaritaet pruefen)">
+    <desc>lv_cs @0x3FD839</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>0/1</units>
+    <packetoffset>0x3F</packetoffset>
+    <range low="0" high="1" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LC_STATE" idhash="0x87CEB710" title="LC NLS Zustand 0 1 2 (nur mit LC Patch)">
+    <desc>lc_state @0x3FF744</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x64</packetoffset>
+    <range low="0" high="2" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LC_CUT" idhash="0x143486E8" title="LC NLS Zuendausblendung (nur mit LC Patch)">
+    <desc>lc_cut @0x3FF748</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>0/1</units>
+    <packetoffset>0x68</packetoffset>
+    <range low="0" high="1" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LC_RAL" idhash="0x1457C348" title="Rolling Anti-Lag aktiv (nur mit LC Patch)">
+    <desc>lc_ral @0x3FF753</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>0/1</units>
+    <packetoffset>0x69</packetoffset>
+    <range low="0" high="1" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="SAB_ST" idhash="0xA0E486FC" title="ZAB Begrenzer Status (nur mit ZAB Patch)">
+    <desc>zab_st @0x3FE8F4</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x48</packetoffset>
+    <range low="0" high="255" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="BOOST_REL" idhash="0xF80441A8" title="Ladedruck relativ">
+    <desc>MAP-Sensor minus Umgebungsdruck</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>kPa</units>
+    <packetoffset>0x00</packetoffset>
+    <range low="-100" high="220" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="M-A*0.1">
+      <VAR varID="M" type="link" linkIDHash="0xA994807D" />
+      <VAR varID="A" type="link" linkIDHash="0xCD1203DB" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="BC_ERR" idhash="0x9443B0DD" title="Regelabweichung Soll-Ist">
+    <desc>Nur gueltig bei aktivem Sollwert (Sollwert &gt; 0)</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>kPa</units>
+    <packetoffset>0x00</packetoffset>
+    <range low="-100" high="100" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="S-M">
+      <VAR varID="S" type="link" linkIDHash="0xECA112F5" />
+      <VAR varID="M" type="link" linkIDHash="0xA994807D" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="BC_FFD" idhash="0x9415A93D" title="Stellgroesse ohne P und I (Vorsteuerung + D)">
+    <desc>Tastverhaeltnis minus P minus I; nur gueltig bei aktivem Sollwert und nicht am Anschlag</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x00</packetoffset>
+    <range low="-50" high="100" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="W-P-I">
+      <VAR varID="W" type="link" linkIDHash="0x9469ED7D" />
+      <VAR varID="P" type="link" linkIDHash="0xAF651AB9" />
+      <VAR varID="I" type="link" linkIDHash="0xAF650FD9" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="IGA_AVG" idhash="0xFAF86B9C" title="Zuendwinkel Mittel">
+    <desc>Mittel Zyl 1-6</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>deg CRK</units>
+    <packetoffset>0x00</packetoffset>
+    <range low="-36" high="60" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="(A+B+C+D+E+F)/6">
+      <VAR varID="A" type="link" linkIDHash="0xACF9E619" />
+      <VAR varID="B" type="link" linkIDHash="0xACF9FCB9" />
+      <VAR varID="C" type="link" linkIDHash="0xACF9E3B9" />
+      <VAR varID="D" type="link" linkIDHash="0xACF9E1B9" />
+      <VAR varID="E" type="link" linkIDHash="0xACF9F6D9" />
+      <VAR varID="F" type="link" linkIDHash="0xACF9F579" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="KNK_AVG" idhash="0xA0F86D86" title="Klopfruecknahme Mittel">
+    <desc>Mittel Zyl 1-6</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>deg CRK</units>
+    <packetoffset>0x00</packetoffset>
+    <range low="-24" high="0" />
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="(A+B+C+D+E+F)/6">
+      <VAR varID="A" type="link" linkIDHash="0xA0CD5219" />
+      <VAR varID="B" type="link" linkIDHash="0xA0CD48B9" />
+      <VAR varID="C" type="link" linkIDHash="0xA0CD57B9" />
+      <VAR varID="D" type="link" linkIDHash="0xA0CD55B9" />
+      <VAR varID="E" type="link" linkIDHash="0xA0CD42D9" />
+      <VAR varID="F" type="link" linkIDHash="0xA0CD4179" />
+    </MATH>
+  </ADXVALUE>
+  <ADXCLISTENSILENCE id="pause" idhash="0x72154795" title="Listen for Silence">
+    <silencelen>30</silencelen>
+    <totaltimeout>0</totaltimeout>
+  </ADXCLISTENSILENCE>
+  <ADXCSENDCOMMAND id="CLEAR" idhash="0xB536DD55" title="Messwertliste loeschen">
+    <bytestring size="0x8">B812F1032CF00480</bytestring>
+  </ADXCSENDCOMMAND>
+  <ADXCLISTENPACKET id="CLEARREPLY" idhash="0x029CC4DB" title="Antwort Loeschen" flags="0x00000004">
+    <listentimeout>500</listentimeout>
+    <packetbodylength>15</packetbodylength>
+    <packetoffsetinbody>0</packetoffsetinbody>
+    <packetsize>15</packetsize>
+  </ADXCLISTENPACKET>
+  <ADXCSENDCOMMAND id="DEFINE" idhash="0x062D65FD" title="Messwertliste definieren">
+    <bytestring size="0xD3">B812F1CE2CF00301013FB2790302023FBDD40304023FBE400306023FBE4E0308023FBEFA030A023FC30C030C023FC378030E023FC3860310023FC4320312023FCAB80314083FCADC031C023FCB18031E023FCC040320023FCC1A03220B3FCDDE032D043FCDF60331023FCEF00333023FCF7C0335013FD6520336013FD6670337013FD7830338013FD78E0339013FD7B8033A013FD7C4033B063FD8340341013FD84F0342013FD85B0343063FD8810349013FE8F4034A033FF660034D163FF66A0363023FF68A0365053FF744036A013FF75388</bytestring>
+  </ADXCSENDCOMMAND>
+  <ADXCLISTENPACKET id="DEFREPLY" idhash="0x1E6C5D79" title="Antwort Definition" flags="0x00000004">
+    <listentimeout>500</listentimeout>
+    <packetbodylength>218</packetbodylength>
+    <packetoffsetinbody>0</packetoffsetinbody>
+    <packetsize>218</packetsize>
+  </ADXCLISTENPACKET>
+  <ADXCSENDCOMMAND id="SETBAUD" idhash="0xE65BB810" title="Baudrate umschalten">
+    <baud>9600</baud>
+    <bytestring size="0xB">B812F10610810601E8486B</bytestring>
+  </ADXCSENDCOMMAND>
+  <ADXCLISTENPACKET id="BAUDREPLY" idhash="0x5AA89C38" title="Antwort Baudrate" flags="0x00000004">
+    <baud>9600</baud>
+    <listentimeout>500</listentimeout>
+    <packetbodylength>22</packetbodylength>
+    <packetoffsetinbody>0</packetoffsetinbody>
+    <packetsize>22</packetsize>
+  </ADXCLISTENPACKET>
+  <ADXCSENDCOMMAND id="REQUEST" idhash="0x3A613099" title="Messwerte anfordern">
+    <bytestring size="0x7">B812F10221F088</bytestring>
+  </ADXCSENDCOMMAND>
+  <ADXCLISTENPACKET id="REPLY" idhash="0x364EC654" title="Messwerte" flags="0x00000001">
+    <listentimeout>500</listentimeout>
+    <packetbodylength>113</packetbodylength>
+    <packetoffsetinbody>6</packetoffsetinbody>
+    <packetsize>107</packetsize>
+    <headerstring size="7">B812F10221F088</headerstring>
+  </ADXCLISTENPACKET>
+  <ADXMACRO id="CONNECT" idhash="0xE7B186B1" title="Connect" repeatcount="1">
+    <NODE commandID="SETBAUD" repeatcount="1" />
+    <NODE commandID="BAUDREPLY" repeatcount="1" />
+    <NODE commandID="pause" repeatcount="1" />
+    <NODE commandID="CLEAR" repeatcount="1" />
+    <NODE commandID="CLEARREPLY" repeatcount="1" />
+    <NODE commandID="pause" repeatcount="1" />
+    <NODE commandID="DEFINE" repeatcount="1" />
+    <NODE commandID="DEFREPLY" repeatcount="1" />
+    <NODE commandID="pause" repeatcount="1" />
+  </ADXMACRO>
+  <ADXMACRO id="MONITORMACRO" idhash="0xD177CF5B" title="Monitor" basecmdflags="0x01" repeatcount="1">
+    <NODE commandID="REQUEST" repeatcount="1" />
+    <NODE commandID="REPLY" repeatcount="1" />
+    <NODE commandID="pause" repeatcount="1" />
+  </ADXMACRO>
+  <ADXLISTVIEW id="BOOSTLIST" idhash="0xF1AC4408" title="Boost PID">
+    <entrycount>74</entrycount>
+    <ADXLVENTRY entrytype="1" flags="0x00000001" title="Ladedruckregelung" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x86F3491B" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xC5624A74" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xA6737119" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xECA112F5" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xA994807D" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x9443B0DD" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xF80441A8" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x9469ED7D" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x9415A93D" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xAF651AB9" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xAF650FD9" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x40622F86" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x9440499D" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x965BAECD" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x145AC419" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x9434F2FD" />
+    <ADXLVENTRY entrytype="1" flags="0x00000001" title="Lambda und Trim" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xAA783619" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xAA782CB9" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xE0F253C9" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xE0F24969" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xEFB06A55" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xEFB070F5" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x45B06A55" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x45B070F5" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xCD46F77B" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xCD46EDDB" />
+    <ADXLVENTRY entrytype="1" flags="0x00000001" title="Zuendung und Klopfen" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xFAF86B9C" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xA0F86D86" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xACF9E619" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xACF9FCB9" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xACF9E3B9" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xACF9E1B9" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xACF9F6D9" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xACF9F579" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xA0CD5219" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xA0CD48B9" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xA0CD57B9" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xA0CD55B9" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xA0CD42D9" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xA0CD4179" />
+    <ADXLVENTRY entrytype="1" flags="0x00000001" title="Randbedingungen" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xCD46E75B" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xCD46A91B" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xDE6A9050" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xCD1203DB" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xCD7B53DB" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x4496CD75" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xCD7B4C5B" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xCAEDF1B4" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x28D7C3E2" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xCD444ABB" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xDE6A9030" />
+    <ADXLVENTRY entrytype="1" flags="0x00000001" title="Schalten LC ZAB" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x4761B075" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x87CEB710" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x143486E8" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x1457C348" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xA0E486FC" />
+    <ADXLVENTRY entrytype="1" flags="0x00000001" title="Lernen" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x08149440" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x08148EE0" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x081491E0" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x081493E0" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x08148480" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x08148720" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x08149D60" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x08149020" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x87CE3340" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x0034F2C9" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x004049A9" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xB90C64F5" />
+  </ADXLISTVIEW>
+  <ADXMONITOR id="BMON0" idhash="0xEE267015" title="Boost Soll Ist">
+    <mainbkgcolor>0x00FFFFFF</mainbkgcolor>
+    <plotbkgcolor>0x00F0F0F0</plotbkgcolor>
+    <plotoutlinecolor>0x00000000</plotoutlinecolor>
+    <titlecolor>0x00000000</titlecolor>
+    <timeaxiscolor>0x00000000</timeaxiscolor>
+    <entrycount>5</entrycount>
+    <ADXMONSERIES linecolor="0x0000FF" axiscolor="0x0000FF" itemidhash="0xECA112F5" />
+    <ADXMONSERIES linecolor="0x009600" axiscolor="0x009600" itemidhash="0xA994807D" />
+    <ADXMONSERIES linecolor="0xFF0000" axiscolor="0xFF0000" itemidhash="0x9469ED7D" />
+    <ADXMONSERIES linecolor="0xC8C800" axiscolor="0xC8C800" itemidhash="0xAF651AB9" />
+    <ADXMONSERIES linecolor="0x800080" axiscolor="0x800080" itemidhash="0xAF650FD9" />
+  </ADXMONITOR>
+  <ADXMONITOR id="BMON1" idhash="0xEE267E55" title="Sicherheit">
+    <mainbkgcolor>0x00FFFFFF</mainbkgcolor>
+    <plotbkgcolor>0x00F0F0F0</plotbkgcolor>
+    <plotoutlinecolor>0x00000000</plotoutlinecolor>
+    <titlecolor>0x00000000</titlecolor>
+    <timeaxiscolor>0x00000000</timeaxiscolor>
+    <entrycount>6</entrycount>
+    <ADXMONSERIES linecolor="0x0000FF" axiscolor="0x0000FF" itemidhash="0xA994807D" />
+    <ADXMONSERIES linecolor="0x009600" axiscolor="0x009600" itemidhash="0xAA783619" />
+    <ADXMONSERIES linecolor="0xFF0000" axiscolor="0xFF0000" itemidhash="0xAA782CB9" />
+    <ADXMONSERIES linecolor="0xC8C800" axiscolor="0xC8C800" itemidhash="0xA0F86D86" />
+    <ADXMONSERIES linecolor="0x800080" axiscolor="0x800080" itemidhash="0xFAF86B9C" />
+    <ADXMONSERIES linecolor="0x008080" axiscolor="0x008080" itemidhash="0xCD46E75B" />
+  </ADXMONITOR>
+  <ADXHISTOGRAM id="BHIST0" idhash="0x1741ED9C" title="Regelabweichung n x Pedal">
+    <rows>8</rows>
+    <cols>4</cols>
+    <xmin>0.000000</xmin>
+    <xmax>0.000000</xmax>
+    <ymin>0.000000</ymin>
+    <ymax>0.000000</ymax>
+    <rowval index="0" val="1984.000000" />
+    <rowval index="1" val="2496.000000" />
+    <rowval index="2" val="3008.000000" />
+    <rowval index="3" val="3488.000000" />
+    <rowval index="4" val="4000.000000" />
+    <rowval index="5" val="4512.000000" />
+    <rowval index="6" val="5504.000000" />
+    <rowval index="7" val="6496.000000" />
+    <colval index="0" val="40.000000" />
+    <colval index="1" val="60.000000" />
+    <colval index="2" val="80.000000" />
+    <colval index="3" val="100.000000" />
+    <historysize>100</historysize>
+    <xidhash>0xC5624A74</xidhash>
+    <yidhash>0x86F3491B</yidhash>
+    <zidhash>0x9443B0DD</zidhash>
+  </ADXHISTOGRAM>
+  <ADXHISTOGRAM id="BHIST1" idhash="0x1741E3DC" title="Stellgroesse n x Pedal">
+    <rows>8</rows>
+    <cols>4</cols>
+    <xmin>0.000000</xmin>
+    <xmax>0.000000</xmax>
+    <ymin>0.000000</ymin>
+    <ymax>0.000000</ymax>
+    <rowval index="0" val="1984.000000" />
+    <rowval index="1" val="2496.000000" />
+    <rowval index="2" val="3008.000000" />
+    <rowval index="3" val="3488.000000" />
+    <rowval index="4" val="4000.000000" />
+    <rowval index="5" val="4512.000000" />
+    <rowval index="6" val="5504.000000" />
+    <rowval index="7" val="6496.000000" />
+    <colval index="0" val="40.000000" />
+    <colval index="1" val="60.000000" />
+    <colval index="2" val="80.000000" />
+    <colval index="3" val="100.000000" />
+    <historysize>100</historysize>
+    <xidhash>0xC5624A74</xidhash>
+    <yidhash>0x86F3491B</yidhash>
+    <zidhash>0x9469ED7D</zidhash>
+  </ADXHISTOGRAM>
+  <ADXHISTOGRAM id="BHIST2" idhash="0x1741F97C" title="Ladedruck Ist n x Pedal">
+    <rows>8</rows>
+    <cols>4</cols>
+    <xmin>0.000000</xmin>
+    <xmax>0.000000</xmax>
+    <ymin>0.000000</ymin>
+    <ymax>0.000000</ymax>
+    <rowval index="0" val="1984.000000" />
+    <rowval index="1" val="2496.000000" />
+    <rowval index="2" val="3008.000000" />
+    <rowval index="3" val="3488.000000" />
+    <rowval index="4" val="4000.000000" />
+    <rowval index="5" val="4512.000000" />
+    <rowval index="6" val="5504.000000" />
+    <rowval index="7" val="6496.000000" />
+    <colval index="0" val="40.000000" />
+    <colval index="1" val="60.000000" />
+    <colval index="2" val="80.000000" />
+    <colval index="3" val="100.000000" />
+    <historysize>100</historysize>
+    <xidhash>0xC5624A74</xidhash>
+    <yidhash>0x86F3491B</yidhash>
+    <zidhash>0xA994807D</zidhash>
+  </ADXHISTOGRAM>
+  <ADXHISTOGRAM id="BHIST3" idhash="0x1741E67C" title="Lambda Ist n x MAP">
+    <rows>8</rows>
+    <cols>8</cols>
+    <xmin>0.000000</xmin>
+    <xmax>0.000000</xmax>
+    <ymin>0.000000</ymin>
+    <ymax>0.000000</ymax>
+    <rowval index="0" val="1984.000000" />
+    <rowval index="1" val="2496.000000" />
+    <rowval index="2" val="3008.000000" />
+    <rowval index="3" val="3488.000000" />
+    <rowval index="4" val="4000.000000" />
+    <rowval index="5" val="4512.000000" />
+    <rowval index="6" val="5504.000000" />
+    <rowval index="7" val="6496.000000" />
+    <colval index="0" val="60.000000" />
+    <colval index="1" val="100.000000" />
+    <colval index="2" val="120.000000" />
+    <colval index="3" val="140.000000" />
+    <colval index="4" val="160.000000" />
+    <colval index="5" val="180.000000" />
+    <colval index="6" val="200.000000" />
+    <colval index="7" val="220.000000" />
+    <historysize>100</historysize>
+    <xidhash>0xA994807D</xidhash>
+    <yidhash>0x86F3491B</yidhash>
+    <zidhash>0xAA783619</zidhash>
+  </ADXHISTOGRAM>
+  <ADXHISTOGRAM id="BHIST4" idhash="0x1741E47C" title="Klopfruecknahme n x MAP">
+    <rows>8</rows>
+    <cols>8</cols>
+    <xmin>0.000000</xmin>
+    <xmax>0.000000</xmax>
+    <ymin>0.000000</ymin>
+    <ymax>0.000000</ymax>
+    <rowval index="0" val="1984.000000" />
+    <rowval index="1" val="2496.000000" />
+    <rowval index="2" val="3008.000000" />
+    <rowval index="3" val="3488.000000" />
+    <rowval index="4" val="4000.000000" />
+    <rowval index="5" val="4512.000000" />
+    <rowval index="6" val="5504.000000" />
+    <rowval index="7" val="6496.000000" />
+    <colval index="0" val="60.000000" />
+    <colval index="1" val="100.000000" />
+    <colval index="2" val="120.000000" />
+    <colval index="3" val="140.000000" />
+    <colval index="4" val="160.000000" />
+    <colval index="5" val="180.000000" />
+    <colval index="6" val="200.000000" />
+    <colval index="7" val="220.000000" />
+    <historysize>100</historysize>
+    <xidhash>0xA994807D</xidhash>
+    <yidhash>0x86F3491B</yidhash>
+    <zidhash>0xA0F86D86</zidhash>
+  </ADXHISTOGRAM>
+</ADXFORMAT>

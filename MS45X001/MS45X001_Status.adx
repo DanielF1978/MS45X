@@ -1,0 +1,280 @@
+<ADXFORMAT version="1.01">
+  <ADXHEADER>
+    <guid>4d533435-5830-3031-5354-415455530001</guid>
+    <flags>0x10000</flags>
+    <objectcount>30</objectcount>
+    <userversion>1.0</userversion>
+    <desc>MS45X001 Status-Log: cfg_status 0 = alles in Ordnung. Nicht am Fahrzeug getestet.</desc>
+    <author>Daniel_F.</author>
+    <baud>125000</baud>
+    <parity>2</parity>
+    <DEFAULTS datasizeinbits="8" sigdigits="2" outputtype="3" baud="0" signed="0" lsbfirst="0" float="0" />
+    <connectcmd>CONNECT</connectcmd>
+    <monitorcmd>MONITORMACRO</monitorcmd>
+  </ADXHEADER>
+  <ADXVALUE id="CFG_STATUS" idhash="0x61EEF708" title="Konfigurationsstatus (0 = OK)">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x0</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <digcount>1</digcount>
+    <outputtype>2</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="N" idhash="0x86F3491B" title="Drehzahl">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>1/min</units>
+    <packetoffset>0x2</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <digcount>1</digcount>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="TPS" idhash="0xCD44515B" title="Drosselklappe">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>Grad TPS</units>
+    <packetoffset>0x4</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="0.0072941464*X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="MAP_MEAS" idhash="0x520459E6" title="MAP Rohwert (nur Lastquelle MAP)">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x6</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <digcount>1</digcount>
+    <outputtype>2</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="MAP_OK" idhash="0xA9979E5D" title="MAP Signal gueltig">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x8</packetoffset>
+    <digcount>1</digcount>
+    <outputtype>2</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LPG" idhash="0xCD52C3FB" title="LPG-Flag">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x9</packetoffset>
+    <digcount>1</digcount>
+    <outputtype>2</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="BCUT" idhash="0xAF64A339" title="Boost-Schnitt (165 = aktiv)">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0xA</packetoffset>
+    <digcount>1</digcount>
+    <outputtype>2</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXBITMASK id="CFG_BIT0" idhash="0x12095046" title="FEHLER Tune passt nicht zum Programm">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <truestring>JA</truestring>
+    <falsestring>nein</falsestring>
+    <ALARMONSET color="0x000000FF" />
+    <ALARMONNOTSET color="0x0000FF00" />
+    <packetoffset>0x1</packetoffset>
+    <operand>0x00000001</operand>
+    <bitop>AND</bitop>
+    <result>0x00000001</result>
+  </ADXBITMASK>
+  <ADXBITMASK id="CFG_BIT1" idhash="0x12095E06" title="FEHLER lc_var_bn2000">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <truestring>JA</truestring>
+    <falsestring>nein</falsestring>
+    <ALARMONSET color="0x000000FF" />
+    <ALARMONNOTSET color="0x0000FF00" />
+    <packetoffset>0x1</packetoffset>
+    <operand>0x00000002</operand>
+    <bitop>AND</bitop>
+    <result>0x00000002</result>
+  </ADXBITMASK>
+  <ADXBITMASK id="CFG_BIT2" idhash="0x120944A6" title="FEHLER ungueltiger Schalterwert">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <truestring>JA</truestring>
+    <falsestring>nein</falsestring>
+    <ALARMONSET color="0x000000FF" />
+    <ALARMONNOTSET color="0x0000FF00" />
+    <packetoffset>0x1</packetoffset>
+    <operand>0x00000004</operand>
+    <bitop>AND</bitop>
+    <result>0x00000004</result>
+  </ADXBITMASK>
+  <ADXBITMASK id="CFG_BIT3" idhash="0x12095BA6" title="FEHLER Boost ohne gemessene Last">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <truestring>JA</truestring>
+    <falsestring>nein</falsestring>
+    <ALARMONSET color="0x000000FF" />
+    <ALARMONNOTSET color="0x0000FF00" />
+    <packetoffset>0x1</packetoffset>
+    <operand>0x00000008</operand>
+    <bitop>AND</bitop>
+    <result>0x00000008</result>
+  </ADXBITMASK>
+  <ADXBITMASK id="CFG_BIT4" idhash="0x120959A6" title="FEHLER Boost ohne Schubschnitt">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <truestring>JA</truestring>
+    <falsestring>nein</falsestring>
+    <ALARMONSET color="0x000000FF" />
+    <ALARMONNOTSET color="0x0000FF00" />
+    <packetoffset>0x1</packetoffset>
+    <operand>0x00000010</operand>
+    <bitop>AND</bitop>
+    <result>0x00000010</result>
+  </ADXBITMASK>
+  <ADXBITMASK id="CFG_BIT5" idhash="0x12094EC6" title="FEHLER Boost mit Serien-HFM">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <truestring>JA</truestring>
+    <falsestring>nein</falsestring>
+    <ALARMONSET color="0x000000FF" />
+    <ALARMONNOTSET color="0x0000FF00" />
+    <packetoffset>0x1</packetoffset>
+    <operand>0x00000020</operand>
+    <bitop>AND</bitop>
+    <result>0x00000020</result>
+  </ADXBITMASK>
+  <ADXBITMASK id="CFG_BIT6" idhash="0x12094D66" title="FEHLER Zuendausblendung und LC/NLS/RAL Art 0">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <truestring>JA</truestring>
+    <falsestring>nein</falsestring>
+    <ALARMONSET color="0x000000FF" />
+    <ALARMONNOTSET color="0x0000FF00" />
+    <packetoffset>0x1</packetoffset>
+    <operand>0x00000040</operand>
+    <bitop>AND</bitop>
+    <result>0x00000040</result>
+  </ADXBITMASK>
+  <ADXBITMASK id="CFG_BIT7" idhash="0x12095726" title="FEHLER Zwischengas-Konfiguration">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <truestring>JA</truestring>
+    <falsestring>nein</falsestring>
+    <ALARMONSET color="0x000000FF" />
+    <ALARMONNOTSET color="0x0000FF00" />
+    <packetoffset>0x1</packetoffset>
+    <operand>0x00000080</operand>
+    <bitop>AND</bitop>
+    <result>0x00000080</result>
+  </ADXBITMASK>
+  <ADXBITMASK id="CFG_BIT8" idhash="0x12095A66" title="Warnung LPG ohne Eingang">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <truestring>JA</truestring>
+    <falsestring>nein</falsestring>
+    <ALARMONSET color="0x000000FF" />
+    <ALARMONNOTSET color="0x0000FF00" />
+    <packetoffset>0x0</packetoffset>
+    <operand>0x00000001</operand>
+    <bitop>AND</bitop>
+    <result>0x00000001</result>
+  </ADXBITMASK>
+  <ADXBITMASK id="CFG_BIT9" idhash="0x12094D26" title="Warnung Messwertlast ohne passende Lastquelle">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <truestring>JA</truestring>
+    <falsestring>nein</falsestring>
+    <ALARMONSET color="0x000000FF" />
+    <ALARMONNOTSET color="0x0000FF00" />
+    <packetoffset>0x0</packetoffset>
+    <operand>0x00000002</operand>
+    <bitop>AND</bitop>
+    <result>0x00000002</result>
+  </ADXBITMASK>
+  <ADXBITMASK id="CFG_BIT10" idhash="0x412BC3E2" title="Warnung Boost-Regelung ohne MAP-Ueberwachung">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <truestring>JA</truestring>
+    <falsestring>nein</falsestring>
+    <ALARMONSET color="0x000000FF" />
+    <ALARMONNOTSET color="0x0000FF00" />
+    <packetoffset>0x0</packetoffset>
+    <operand>0x00000004</operand>
+    <bitop>AND</bitop>
+    <result>0x00000004</result>
+  </ADXBITMASK>
+  <ADXBITMASK id="CFG_BIT11" idhash="0x412BCDA2" title="Warnung E85-Mischung ohne Flex Fuel">
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <truestring>JA</truestring>
+    <falsestring>nein</falsestring>
+    <ALARMONSET color="0x000000FF" />
+    <ALARMONNOTSET color="0x0000FF00" />
+    <packetoffset>0x0</packetoffset>
+    <operand>0x00000008</operand>
+    <bitop>AND</bitop>
+    <result>0x00000008</result>
+  </ADXBITMASK>
+  <ADXMACRO id="CONNECT" idhash="0xE7B186B1" title="Connect" repeatcount="1">
+    <NODE commandID="SETBAUD" repeatcount="1" />
+    <NODE commandID="BAUDREPLY" repeatcount="1" />
+    <NODE commandID="pause" repeatcount="1" />
+    <NODE commandID="CLEAR" repeatcount="1" />
+    <NODE commandID="CLEARREPLY" repeatcount="1" />
+    <NODE commandID="pause" repeatcount="1" />
+    <NODE commandID="DEFINE" repeatcount="1" />
+    <NODE commandID="DEFREPLY" repeatcount="1" />
+    <NODE commandID="pause" repeatcount="1" />
+  </ADXMACRO>
+  <ADXMACRO id="MONITORMACRO" idhash="0xD177CF5B" title="Monitor" basecmdflags="0x01" repeatcount="1">
+    <NODE commandID="REQUEST" repeatcount="1" />
+    <NODE commandID="REPLY" repeatcount="1" />
+    <NODE commandID="pause" repeatcount="1" />
+  </ADXMACRO>
+  <ADXCLISTENSILENCE id="pause" idhash="0x72154795" title="Listen for Silence">
+    <silencelen>30</silencelen>
+    <totaltimeout>0</totaltimeout>
+  </ADXCLISTENSILENCE>
+  <ADXCSENDCOMMAND id="CLEAR" idhash="0xB536DD55" title="Messwertliste loeschen">
+    <bytestring size="0x8">B812F1032CF00480</bytestring>
+  </ADXCSENDCOMMAND>
+  <ADXCLISTENPACKET id="CLEARREPLY" idhash="0x029CC4DB" title="Antwort Loeschen" flags="0x00000004">
+    <listentimeout>500</listentimeout>
+    <packetbodylength>15</packetbodylength>
+    <packetoffsetinbody>0</packetoffsetinbody>
+    <packetsize>15</packetsize>
+  </ADXCLISTENPACKET>
+  <ADXCSENDCOMMAND id="DEFINE" idhash="0x062D65FD" title="Messwertliste definieren">
+    <bytestring size="0x31">B812F12C2CF00301023FF7800303023FCC040305023FCEF00307023FF7080309013FF70C030A013FF601030B013FF6607A</bytestring>
+  </ADXCSENDCOMMAND>
+  <ADXCLISTENPACKET id="DEFREPLY" idhash="0x1E6C5D79" title="Antwort Definition" flags="0x00000004">
+    <listentimeout>500</listentimeout>
+    <packetbodylength>56</packetbodylength>
+    <packetoffsetinbody>0</packetoffsetinbody>
+    <packetsize>56</packetsize>
+  </ADXCLISTENPACKET>
+  <ADXCSENDCOMMAND id="SETBAUD" idhash="0xE65BB810" title="Baudrate umschalten">
+    <baud>9600</baud>
+    <bytestring size="0xB">B812F10610810601E8486B</bytestring>
+  </ADXCSENDCOMMAND>
+  <ADXCLISTENPACKET id="BAUDREPLY" idhash="0x5AA89C38" title="Antwort Baudrate" flags="0x00000004">
+    <baud>9600</baud>
+    <listentimeout>500</listentimeout>
+    <packetbodylength>22</packetbodylength>
+    <packetoffsetinbody>0</packetoffsetinbody>
+    <packetsize>22</packetsize>
+  </ADXCLISTENPACKET>
+  <ADXCSENDCOMMAND id="REQUEST" idhash="0x3A613099" title="Messwerte anfordern">
+    <bytestring size="0x7">B812F10221F088</bytestring>
+  </ADXCSENDCOMMAND>
+  <ADXCLISTENPACKET id="REPLY" idhash="0x364EC654" title="Messwerte" flags="0x00000001">
+    <listentimeout>500</listentimeout>
+    <packetbodylength>18</packetbodylength>
+    <packetoffsetinbody>6</packetoffsetinbody>
+    <packetsize>12</packetsize>
+    <headerstring size="7">B812F10221F088</headerstring>
+  </ADXCLISTENPACKET>
+</ADXFORMAT>

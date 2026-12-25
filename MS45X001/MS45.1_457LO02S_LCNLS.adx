@@ -1,0 +1,377 @@
+<ADXFORMAT version="1.01">
+  <ADXHEADER>
+    <guid>7c1a9e52-4c43-4e4c-9d01-4d5334354c43</guid>
+    <flags>0x10000</flags>
+    <objectcount>37</objectcount>
+    <userversion>1.0</userversion>
+    <desc>MS45.1 457LO02S Launch Control / NLS / Rolling Anti-Lag (nur mit ms45_lcnls_patch.py). Author: Daniel_F. K-Line 125000 8E1. Nicht am Fahrzeug getestet.</desc>
+    <author>Daniel_F.</author>
+    <baud>125000</baud>
+    <parity>2</parity>
+    <DEFAULTS datasizeinbits="8" sigdigits="2" outputtype="3" baud="0" signed="0" lsbfirst="0" float="0" />
+    <connectcmd>CONNECT</connectcmd>
+    <monitorcmd>MONITORMACRO</monitorcmd>
+  </ADXHEADER>
+  <ADXVALUE id="N" idhash="0x86F3491B" title="Drehzahl">
+    <desc>n</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>rpm</units>
+    <packetoffset>0x00</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="VS" idhash="0xDE6A9030" title="Geschwindigkeit">
+    <desc>vs</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>km/h</units>
+    <packetoffset>0x02</packetoffset>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="PV_AV" idhash="0xC5624A74" title="Fahrpedal">
+    <desc>pv_av</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x03</packetoffset>
+    <digcount>2</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LV_CS" idhash="0x4761B075" title="Kupplungsschalter (1 = getreten, pruefen)">
+    <desc>lv_cs</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>0/1</units>
+    <packetoffset>0x04</packetoffset>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="CRU_MAIN" idhash="0x520FDB83" title="Tempomat-Hauptschalter">
+    <desc>cru_main</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>0/1</units>
+    <packetoffset>0x05</packetoffset>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="GEAR" idhash="0xA6737119" title="Gang">
+    <desc>gear</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x06</packetoffset>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="TCO" idhash="0xCD46A91B" title="Kuehlmittel">
+    <desc>tco</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>degC</units>
+    <packetoffset>0x07</packetoffset>
+    <digcount>2</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.75-48">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="IGA_IGC0" idhash="0x519D14BF" title="Zuendwinkel Zyl. 0">
+    <desc>iga_igc0</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>degCRK</units>
+    <packetoffset>0x08</packetoffset>
+    <digcount>2</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.375-35.625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="N_MAX_THD" idhash="0x965BAECD" title="Drehzahlgrenze Serie">
+    <desc>n_max_thd</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>rpm</units>
+    <packetoffset>0x09</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LV_FCUT" idhash="0x8295B55D" title="Schubabschaltung durch Drehzahlgrenze">
+    <desc>lv_fcut</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>0/1</units>
+    <packetoffset>0x0B</packetoffset>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LC_STATE" idhash="0x87CEB710" title="Zustand: 0 aus, 1 LC, 2 NLS">
+    <desc>lc_state</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x0C</packetoffset>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LC_GEAR" idhash="0x8D326762" title="Gemerkter Gang">
+    <desc>lc_gear</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x0D</packetoffset>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LC_RTD" idhash="0x14556928" title="Ruecknahmefaktor">
+    <desc>lc_rtd</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x0E</packetoffset>
+    <digcount>2</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.00390625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LC_CUT" idhash="0x143486E8" title="Begrenzung aktiv">
+    <desc>lc_cut</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>0/1</units>
+    <packetoffset>0x0F</packetoffset>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LC_DIS" idhash="0x1423F5E8" title="Zuendung ausgeblendet (Zylinder-Bitmaske)">
+    <desc>lc_dis</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x10</packetoffset>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LC_FMASK" idhash="0x500F50B0" title="Einspritzung ausgeblendet (Zylinder-Bitmaske)">
+    <desc>lc_fmask</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x11</packetoffset>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LC_HOLD" idhash="0x8AC16E82" title="Ueberwachungen aus (Restsegmente)">
+    <desc>lc_hold</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x12</packetoffset>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LC_TIGC" idhash="0x839CEBC2" title="Summe Zuendausblendung">
+    <desc>lc_tigc</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>s</units>
+    <packetoffset>0x13</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <digcount>2</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.01">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LC_NLIM" idhash="0x8FFB46C2" title="Grenze LC/NLS/RAL">
+    <desc>lc_nlim</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>rpm</units>
+    <packetoffset>0x15</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LC_TYPE" idhash="0x83CBF242" title="Begrenzerart aktiv (0/1/2)">
+    <desc>lc_type</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x17</packetoffset>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LC_LAMB" idhash="0x81392A22" title="Lambdaziel">
+    <desc>lc_lamb</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>lambda</units>
+    <packetoffset>0x18</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <digcount>2</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.0009765625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LAMB_SP" idhash="0x1E55A8FC" title="Lambdasollwert">
+    <desc>lamb_sp</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>lambda</units>
+    <packetoffset>0x1A</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <digcount>2</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.0009765625">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="INH_IV" idhash="0xB4747FF3" title="Ventile gesperrt (Bitmaske)">
+    <desc>inh_iv</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x1C</packetoffset>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LV_AT" idhash="0x47624F75" title="Automatik erkannt">
+    <desc>lv_at</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>0/1</units>
+    <packetoffset>0x1D</packetoffset>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LV_VAR_AMT" idhash="0x43CB30F5" title="SMG/AMT erkannt">
+    <desc>lv_var_amt</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>0/1</units>
+    <packetoffset>0x1E</packetoffset>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="MSW_RAW" idhash="0xE8E6E7E1" title="Lenkradtaste roh (252/253 = Minus)">
+    <desc>msw_raw</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x1F</packetoffset>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="LC_RAL" idhash="0x1457C348" title="Rolling Anti-Lag aktiv">
+    <desc>lc_ral</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>0/1</units>
+    <packetoffset>0x20</packetoffset>
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="T_RAL" idhash="0x14E24AD5" title="Dauer RAL">
+    <desc>t_ral</desc>
+    <parentcmdidhash>0x364EC654</parentcmdidhash>
+    <units>s</units>
+    <packetoffset>0x21</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <digcount>2</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X*0.01">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXCLISTENSILENCE id="pause" idhash="0x72154795" title="Listen for Silence">
+    <silencelen>30</silencelen>
+    <totaltimeout>0</totaltimeout>
+  </ADXCLISTENSILENCE>
+  <ADXCSENDCOMMAND id="DEFINE" idhash="0x062D65FD" title="Messwertliste definieren">
+    <bytestring size="0xAF">B812F1AA2CF00301023FCC040303013FD85B0304013FD78E0305013FD8390306013FDA870307013FD8340308013FD7B80309013FD881030A023FCC1A030C013FD783030D013FF744030E013FF746030F013FF7470310013FF7480311013FF7490312013FF74A0313013FF74B0314023FF74E0316023FF7500318013FF7520319023FF758031B023FCB9C031D013FD8F6031E013FD61B031F013FD6460320013FDBDE0321013FF7530322023FF75476</bytestring>
+  </ADXCSENDCOMMAND>
+  <ADXCLISTENPACKET id="DEFREPLY" idhash="0x1E6C5D79" title="Antwort Definition" flags="0x00000004">
+    <listentimeout>500</listentimeout>
+    <packetbodylength>128</packetbodylength>
+    <packetoffsetinbody>0</packetoffsetinbody>
+    <packetsize>128</packetsize>
+  </ADXCLISTENPACKET>
+  <ADXCSENDCOMMAND id="SETBAUD" idhash="0xE65BB810" title="Baudrate umschalten">
+    <baud>9600</baud>
+    <bytestring size="0xB">B812F10610810601E8486B</bytestring>
+  </ADXCSENDCOMMAND>
+  <ADXCLISTENPACKET id="BAUDREPLY" idhash="0x5AA89C38" title="Antwort Baudrate" flags="0x00000004">
+    <baud>9600</baud>
+    <listentimeout>500</listentimeout>
+    <packetbodylength>22</packetbodylength>
+    <packetoffsetinbody>0</packetoffsetinbody>
+    <packetsize>22</packetsize>
+  </ADXCLISTENPACKET>
+  <ADXCSENDCOMMAND id="REQUEST" idhash="0x3A613099" title="Messwerte anfordern">
+    <bytestring size="0x7">B812F10221F088</bytestring>
+  </ADXCSENDCOMMAND>
+  <ADXCLISTENPACKET id="REPLY" idhash="0x364EC654" title="Messwerte" flags="0x00000001">
+    <listentimeout>500</listentimeout>
+    <packetbodylength>42</packetbodylength>
+    <packetoffsetinbody>6</packetoffsetinbody>
+    <packetsize>36</packetsize>
+    <headerstring size="7">B812F10221F088</headerstring>
+  </ADXCLISTENPACKET>
+  <ADXMACRO id="CONNECT" idhash="0xE7B186B1" title="Connect" repeatcount="1">
+    <NODE commandID="SETBAUD" repeatcount="1" />
+    <NODE commandID="BAUDREPLY" repeatcount="1" />
+    <NODE commandID="pause" repeatcount="1" />
+    <NODE commandID="DEFINE" repeatcount="1" />
+    <NODE commandID="DEFREPLY" repeatcount="1" />
+    <NODE commandID="pause" repeatcount="1" />
+  </ADXMACRO>
+  <ADXMACRO id="MONITORMACRO" idhash="0xD177CF5B" title="Monitor" basecmdflags="0x01" repeatcount="1">
+    <NODE commandID="REQUEST" repeatcount="1" />
+    <NODE commandID="REPLY" repeatcount="1" />
+    <NODE commandID="pause" repeatcount="1" />
+  </ADXMACRO>
+</ADXFORMAT>
