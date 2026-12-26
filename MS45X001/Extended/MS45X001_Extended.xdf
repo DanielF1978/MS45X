@@ -73236,7 +73236,7 @@ New ignition maps (LPG, E100) are starting values and have NOT been tested on an
   </XDFTABLE>
   <XDFTABLE uniqueid="0x0" flags="0x0">
     <title>ip_fac_ti_prs</title>
-    <description>Factor for correction of fuel injection due to pressure decrease at the injector</description>
+    <description>MS45X001 Extended: curve extended to low pressure differences (square root law, calculated, not measured) for c_prs_map_conf = 1. Factor for correction of fuel injection due to pressure decrease at the injector</description>
     <CATEGORYMEM index="0" category="160" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedaddress="0x8BEA" mmedelementsizebits="16" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -134539,4 +134539,5 @@ New ignition maps (LPG, E100) are starting values and have NOT been tested on an
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
-  </XDFFORMAT>
+    <XDFCONSTANT uniqueid="0x7fe0"><title>c_prs_map_conf</title><description>FUEL PRESSURE CORRECTION with measured MAP (for boost). 0 = off (default). 1 = higher of modelled and measured manifold pressure, only with a valid MAP sensor signal. Use ONLY with a fuel pressure regulator referenced to atmosphere; with a boost referenced regulator leave at 0. A sensor failure under boost falls back to the modelled pressure (lean).</description><CATEGORYMEM index="0" category="314" /><units>-</units><EMBEDDEDDATA mmedaddress="0x15760" mmedelementsizebits="8" /><MATH equation="X"><VAR id="X" /></MATH><outputtype>2</outputtype><decimalpl>1</decimalpl><rangelow>0.000000</rangelow><rangehigh>1.000000</rangehigh></XDFCONSTANT>
+</XDFFORMAT>

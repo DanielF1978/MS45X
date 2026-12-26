@@ -1,9 +1,9 @@
 fffe719c T amt_at
 fffe71bc T amt_var
-fffe77e0 T d_amp
-fffe77d8 T d_pv
-fffe77e8 T d_tia
-fffe77f0 t d_tiav
+fffe7804 T d_amp
+fffe77fc T d_pv
+fffe780c T d_tia
+fffe7814 t d_tiav
 fffe7000 T guard
 fffe7260 T guard_check
 fffe5000 A guard_next
@@ -19,4 +19,4 @@ fffe7124 T isa_pv
 fffe70d0 T isa_run
 fffe7164 T isa_tia
 fffe7184 T maf_diag
-fffe77d0 t magic.0
+fffe77f4 t magic.0

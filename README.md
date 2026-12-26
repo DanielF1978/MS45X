@@ -40,6 +40,7 @@ All switches are in the XDF category **00 START HERE**. As delivered they are of
 |---|---|---|---|---|
 | [Load source](#load-source) | `c_conf_load` | ✔ | ✔ | stock HFM |
 | [Measured load for boost](#measured-load-for-boost) | `c_map_inj_conf`, `c_hfm_inj_conf` | – | ✔ | off |
+| [Fuel pressure correction](#fuel-pressure-correction) | `c_prs_map_conf` | – | ✔ | off |
 | [RS4 HFM](#rs4-hfm) | `c_hfm_type` | – | ✔ | off |
 | [Boost controller](#boost-controller) | `c_conf_bc` | – | ✔ | off |
 | [MAP sensor monitoring](#map-sensor-monitoring) | `c_conf_mon` | – | ✔ | off |
@@ -65,12 +66,20 @@ All switches are in the XDF category **00 START HERE**. As delivered they are of
 - Injection load taken from the measured MAP sensor or air mass meter value, with optional prediction
 - Mandatory for boost
 
+### Fuel Pressure Correction
+- Uses the measured MAP sensor value for the pressure difference across the injectors (only if it is higher than the model value)
+- Enable only with a fuel pressure regulator referenced to atmosphere, never with a boost referenced one
+- `ip_fac_ti_prs` is extended to low pressure differences (square root law, calculated, not measured); in the stock range the factor differs by less than 0.06 %, also with the switch off
+- If the MAP sensor fails under boost, the model value is used again and the mixture runs lean
+
 ### RS4 HFM
 - Separate characteristic for the Bosch 0280218067 up to 2048 kg/h; the stock characteristic stays unchanged
 - Only enable it if this sensor is fitted, otherwise the load is completely wrong
 
 ### Boost Controller
 - PWM output on the tank vent valve driver, pre-control or closed loop
+- Learning starts only after the setpoint has been reached once (`c_bc_i_thr`, default about 20 kPa); do not set the pre-control too high
+- If learned values are already stored in the EEPROM, increment `c_bc_ad_id`
 - Ignition, lambda, torque model, boost and monitoring maps have to be calibrated for the engine first
 
 ### MAP Sensor Monitoring

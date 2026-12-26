@@ -5,7 +5,7 @@ typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32;
 #define C8(o)  R8(0xFFE40000u + (o))
 #define ERRW   R16(0x3FF780)   /* bit mask: errors (low byte) and warnings (high byte), for logging */
 #define N      R16(0x3FCC04)
-#define BCUT   R8(0x3FF660)    /* boost control: 0xA5 forces duty cycle 0 */
+#define BCUT   R8(0x3FF660)    /* boost S5: 0xA5 forces duty cycle 0 */
 #define N_LIMP 1500
 
 #define E_PAIR    0x0001  /* calibration does not belong to this program */
@@ -60,6 +60,7 @@ u32 guard_check(void)
             if (bad(0x15742,2) | bad(0x15743,2) | bad(0x15750,1) | bad(0x15800,2) | bad(0x15860,2) |
                 bad(0x15C00,2) | bad(0x16102,1))
                 e |= E_VALUE;
+            if (C8(0x15760) > 1 && C8(0x15760) != 0xFF) e |= E_VALUE;   /* fuel pressure correction, 0xFF = off */
             if ((mapc && load != 1) || (hfmc && load != 0)) e |= W_LOAD;
             if (bc) {
                 if (!((load == 1 && mapc) || (load == 0 && hfmc))) e |= E_NOLOAD;

@@ -46,6 +46,13 @@ function check(d,lang){
       W.push(t('Ladedruck: Zündung, Lambda, Momentenmodell und Grenzwerte müssen abgestimmt sein. Das kann dieser Tester nicht beurteilen.','Boost: ignition, lambda, torque model and limits must be calibrated. This tester cannot judge that.'));
     }
   }
+  if(ext){
+    const p=c(0x15760);
+    if(p!==0xFF) S.push(['c_prs_map_conf',p]);
+    if(p>1&&p!==0xFF) E.push('c_prs_map_conf = '+p+t(' ist ungültig (0 bis 1).',' is invalid (0 to 1).'));
+    if(p===1) W.push(t('Druckkorrektur mit MAP-Messwert ein: nur mit einem gegen Atmosphäre geregelten Benzindruckregler. Bei ladedruckgeführtem Regler auf 0.','Fuel pressure correction with measured MAP on: only with a fuel pressure regulator referenced to atmosphere. With a boost referenced regulator set it to 0.'));
+    if(c(0x15800)&&p!==1) W.push(t('Ladedruckregler ein, Druckkorrektur (c_prs_map_conf) aus: richtig nur mit ladedruckgeführtem Benzindruckregler, sonst zu mager.','Boost controller on, fuel pressure correction (c_prs_map_conf) off: only right with a boost referenced regulator, otherwise too lean.'));
+  }
   if(c(0x16100)===1) W.push(t('Leerlaufsteller aus: Ersatz-Startwerte stammen von einem Motor, Kaltstart prüfen.','Idle actuator off: the replacement starting values come from a single engine, check cold start.'));
   if(c(0x16102)===1&&ext) W.push(t('c_hfm_type = 1: nur mit verbautem RS4-HFM richtig.','c_hfm_type = 1: only correct with an RS4 HFM fitted.'));
   if(c(0x15710)===1) W.push(t('Lastquelle MAP: Sensorkennlinie (c_map_gain, c_map_ofs) passend zum Sensor?','Load source MAP: does the sensor scaling (c_map_gain, c_map_ofs) match the sensor?'));
