@@ -236,6 +236,7 @@ MS45X/
 │   ├── Extended/         XDF and logging ADX
 │   ├── Build/            build script, patch modules, sources, tools
 │   ├── Patcher.html      build the files in the browser
+│   ├── MS45X_Checksum_Corrector.html  check and correct monitor sums and CRCs
 │   ├── Tune_Tester.html
 │   ├── SHA256SUMS.txt    checksums of the built package
 │   └── *.adx             status, launch control and rev matching logging
@@ -251,6 +252,8 @@ No BMW firmware or calibration files are included.
 
 ## Monitor checksums
 Besides CRC and signature, the torque monitor has two 64-bit sums (code sum in flash, calibration sum in the tune).
-The flasher does not correct them. The build script and Patcher set both. **Do not flash files built before 2026-12-26.**
-After TunerPro changes in CAL 0x240-0x7C8 (mainly `*_mon` parameters) or after XDF patches, run
-`MS45X001/Build/tools/ms45_romtest_summe.py` before flashing. Checked in an emulator only.
+The flasher does not correct them. The build script and Patcher set both. **Do not flash files built before the update of 2026-12-26, 21:58 CET. Rebuild them with the current Patcher.**
+[MS45X Checksum Corrector](https://danielf1978.github.io/MS45X/MS45X001/MS45X_Checksum_Corrector.html) checks and corrects both sums and the calibration/program CRCs in the browser (tune alone, or flash together with MPC). It does not sign; the flasher still sets the signature.
+Tune Tester also checks the calibration sum of a tune.
+After TunerPro changes in CAL 0x240-0x7C8 (mainly `*_mon` parameters), check the tune with Tune Tester.
+After XDF patches, check flash and MPC with the MS45X Checksum Corrector before flashing. Checked in an emulator only.
