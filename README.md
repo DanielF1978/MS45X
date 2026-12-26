@@ -248,3 +248,9 @@ No BMW firmware or calibration files are included.
 ## License
 
 [PolyForm Noncommercial 1.0.0](LICENSE): free for noncommercial use, including private and hobby use; commercial use is not permitted by this license. BMW and Siemens software and data, and third-party material, are not covered.
+
+## Monitor checksums
+Besides CRC and signature, the torque monitor has two 64-bit sums (code sum in flash, calibration sum in the tune).
+The flasher does not correct them. The build script and Patcher set both. **Do not flash files built before 2026-12-26.**
+After TunerPro changes in CAL 0x240-0x7C8 (mainly `*_mon` parameters) or after XDF patches, run
+`MS45X001/Build/tools/ms45_romtest_summe.py` before flashing. Checked in an emulator only.
