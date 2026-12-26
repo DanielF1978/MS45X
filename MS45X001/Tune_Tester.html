@@ -15,6 +15,18 @@ table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #ccc;paddin
 <div id="drop"><span id="dt">Datei hierher ziehen oder</span> <button type="button" id="pick">Datei wählen</button><input type="file" id="f" hidden></div>
 <div id="out"></div>
 <script>
+// Kalibrierungssumme der Ueberwachung: 64 Bit ueber die 32-Bit-Worte 0x240-0x7C8, gespeichert bei 0x57DC
+function calSum(d){
+  const v=new DataView(d.buffer,d.byteOffset,d.byteLength);
+  let t=0x0123456789ABCDEFn;
+  for(let o=0x240;o<0x7C8;o+=4) t=(t+BigInt(v.getUint32(o)))&0xFFFFFFFFFFFFFFFFn;
+  return {ok:v.getBigUint64(0x57DC)===t,sum:t};
+}
+function fixCalSum(d){
+  const n=new Uint8Array(d);
+  new DataView(n.buffer).setBigUint64(0x57DC,calSum(n).sum);
+  return n;
+}
 function check(d,lang){
   const E=[],W=[],S=[],t=(de,en)=>lang==='en'?en:de;
   if(d.length!==0x1D000) return {E:[t('Falsche Dateigröße ('+d.length+' Byte). Erwartet: Tune mit 118784 Byte, nicht die Flash- oder MPC-Datei.','Wrong file size ('+d.length+' bytes). Expected: a tune of 118784 bytes, not the flash or MPC file.')],W,S,set:null};
@@ -56,13 +68,15 @@ function check(d,lang){
   if(c(0x16100)===1) W.push(t('Leerlaufsteller aus: Ersatz-Startwerte stammen von einem Motor, Kaltstart prüfen.','Idle actuator off: the replacement starting values come from a single engine, check cold start.'));
   if(c(0x16102)===1&&ext) W.push(t('c_hfm_type = 1: nur mit verbautem RS4-HFM richtig.','c_hfm_type = 1: only correct with an RS4 HFM fitted.'));
   if(c(0x15710)===1) W.push(t('Lastquelle MAP: Sensorkennlinie (c_map_gain, c_map_ofs) passend zum Sensor?','Load source MAP: does the sensor scaling (c_map_gain, c_map_ofs) match the sensor?'));
-  return {E,W,S,set};
+  const sumOnly=!calSum(d).ok&&!E.length;
+  if(!calSum(d).ok) E.push(t('Die Kalibrierungssumme der Überwachung (0x57DC) passt nicht zum Inhalt von 0x240 bis 0x7C8, z.B. nach Änderungen in TunerPro. Der Flasher korrigiert sie nicht.','The calibration sum of the torque monitor (0x57DC) does not match the content of 0x240 to 0x7C8, e.g. after changes in TunerPro. The flasher does not correct it.'));
+  return {E,W,S,set,sumOnly};
 }
 if(typeof document!=='undefined'){
   const out=document.getElementById('out');
   const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  const T={de:{h:'MS45X001 Tune Tester',intro:'Vor jedem Flashen: die Tune-Datei (116 kB) hier hineinziehen. Die Datei bleibt auf diesem Rechner.',dt:'Datei hierher ziehen oder',pick:'Datei wählen',no:'NICHT FLASHEN: ',note:'Hinweis: ',ok:s=>'Keine Regelverletzung. Nur zum '+s+'-Programm flashen. (Kennfeldwerte werden nicht bewertet.)'},
-    en:{h:'MS45X001 Tune Tester',intro:'Before every flash: drop the tune file (116 kB) here. The file stays on this computer.',dt:'Drop the file here or',pick:'Choose file',no:'DO NOT FLASH: ',note:'Note: ',ok:s=>'No rule violation. Flash only with the '+s+' program. (Map values are not checked.)'}};
+  const T={de:{h:'MS45X001 Tune Tester',intro:'Vor jedem Flashen: die Tune-Datei (116 kB) hier hineinziehen. Die Datei bleibt auf diesem Rechner.',dt:'Datei hierher ziehen oder',pick:'Datei wählen',no:'NICHT FLASHEN: ',fix:'Kopie mit korrigierter Summe speichern',fixnote:'Nur verwenden, wenn die Änderungen gewollt sind. Danach die gespeicherte Datei erneut prüfen und diese flashen.',note:'Hinweis: ',ok:s=>'Keine Regelverletzung. Nur zum '+s+'-Programm flashen. (Kennfeldwerte werden nicht bewertet.)'},
+    en:{h:'MS45X001 Tune Tester',intro:'Before every flash: drop the tune file (116 kB) here. The file stays on this computer.',dt:'Drop the file here or',pick:'Choose file',no:'DO NOT FLASH: ',fix:'Save a copy with corrected sum',fixnote:'Use only if your changes are intended. Then check the saved file again and flash that one.',note:'Note: ',ok:s=>'No rule violation. Flash only with the '+s+' program. (Map values are not checked.)'}};
   let lang='de',name='',data=null;
   try{lang=localStorage.getItem('ms45lang')||((navigator.language||'').startsWith('de')?'de':'en');}catch(e){}
   if(!T[lang]) lang='de';
@@ -72,9 +86,18 @@ if(typeof document!=='undefined'){
     let h='<h2>'+esc(name)+(r.set?' — '+r.set:'')+'</h2>';
     r.E.forEach(e=>h+='<div class="box err">'+l.no+esc(e)+'</div>');
     r.W.forEach(e=>h+='<div class="box warn">'+l.note+esc(e)+'</div>');
+    if(r.sumOnly) h+='<p><button type="button" id="fix">'+esc(l.fix)+'</button><br>'+esc(l.fixnote)+'</p>';
     if(!r.E.length) h+='<div class="box ok">'+esc(l.ok(r.set))+'</div>';
     if(r.S.length) h+='<table>'+r.S.map(x=>'<tr><td>'+esc(x[0])+'</td><td>'+x[1]+'</td></tr>').join('')+'</table>';
     out.innerHTML=h;
+    const b=document.getElementById('fix');
+    if(b) b.onclick=()=>{
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([fixCalSum(data)],{type:'application/octet-stream'}));
+      a.download=name.replace(/(\.[^.]*)?$/,'_sumfix$1');
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+    };
   }
   function setLang(x){
     lang=x;document.documentElement.lang=x;
@@ -92,5 +115,5 @@ if(typeof document!=='undefined'){
   document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
   setLang(lang);
 }
-if(typeof module!=='undefined') module.exports=check;
+if(typeof module!=='undefined') {module.exports=check;check.fixCalSum=fixCalSum;}
 </script></body></html>
