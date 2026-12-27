@@ -163,57 +163,6 @@ Limits of the guard:
 | `Extended/MS45.1_457LO02S_BOOST_PID_Log.adx` | Boost controller tuning (preferred) |
 | `Extended/MS45.1_457LO02S_BOOST_Log_Small.adx` | Smaller boost log; switch the ignition off and on if another measurement list was set before |
 
-### Standard Log (`MS45X001_Standard_Log.adx`)
-
-General purpose TunerPro logger over K-Line (125000 baud, 8E1). It reads only standard 457LO02S RAM variables through a user-defined measurement list (`2C F0` / `21 F0`), so it needs no extra firmware patch.
-
-**94 values, 29 status flags, 14 histograms, 2 graph monitors and 1 dashboard**, read in one request (247 data bytes, about 23 ms pure transfer time; the real sample rate has not been measured).
-
-#### Lambda and fuel trim (both banks)
-
-| Channel | Content |
-|---|---|
-| Lambda Value / Lambda Target | Wideband actual value and setpoint |
-| Lambda Integrator | Short term fuel trim |
-| LTFT Multiplicative (overall, low load, high load) | Long term multiplicative trim |
-| LTFT Additive | Long term additive trim |
-| Downstream Trim / I-Share | Correction from the post-cat sensors |
-| Downstream Lambda Sensor Voltage | Post-cat sensor signal |
-| O2 Sensor Temperature / Ready | Pre-cat sensor temperature and readiness |
-
-#### Engine and driving data
-
-| Group | Channels |
-|---|---|
-| Driver and speed | Accelerator pedal, throttle position, engine speed, vehicle speed, calculated gear |
-| Load and air | Air mass flow, engine load (raw, filtered, ignition, injection, VANOS), manifold pressure, atmospheric pressure |
-| Ignition and knock | Ignition angle per cylinder and average, knock retard per cylinder, knock sensor voltages, RON adaptation |
-| Injection | Injection time bank 1 / bank 2 / average, injector duty cycle |
-| Camshafts | VANOS intake and exhaust position, valve overlap |
-| Temperatures | Intake air, coolant, radiator outlet, oil |
-| Torque | Indexed engine torque |
-| Electrical and actuators | Battery and ignition voltage, cooling fan, idle actuator, fuel pump and tank vent PWM, MAF input voltage |
-
-#### Status flags
-
-- Engine state: start, idle, part load, full load, trailing throttle, overrun fuel cut
-- Switches: brake light, brake light test, clutch
-- Cruise control: active, set/accelerate, resume/decelerate, off
-- Air conditioning: switch, compressor, state
-- Control functions: lambda control, ASC/DSC and MSR torque intervention, catalyst heating, irregular running adaptation
-- Outputs: fuel pump, exhaust flap, DISA, tank vent valve, check engine light, warning lamps WAL 1/2
-
-#### Histograms
-
-- Air mass flow
-- Engine load 8x8 and 16x16, load vs. manifold pressure
-- Ignition advance
-- VANOS intake and exhaust
-- Injection time: average, bank 1, bank 2, wall film, idle
-- Lambda correction bank 1 and bank 2
-
-> **Beta:** checked in an emulator only, not yet tested in a vehicle. The assignment of injection times to bank 1 / bank 2 and of the warning lamps WAL 1/2 is unconfirmed.
-
 ### MS45X Logger (browser)
 
 [MS45X Logger](https://danielf1978.github.io/MS45X/MS45X001/MS45X_Logger.html) logs live in the browser over a K+DCAN cable, without TunerPro. It needs Chrome or Edge on a computer (Web Serial); no installation.
