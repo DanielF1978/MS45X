@@ -4,7 +4,7 @@
     <flags>0x10000</flags>
     <objectcount>37</objectcount>
     <userversion>1.0</userversion>
-    <desc>MS45.1 457LO02S Launch Control / NLS / Rolling Anti-Lag (nur mit ms45_lcnls_patch.py). Author: Daniel_F. K-Line 125000 8E1. Nicht am Fahrzeug getestet.</desc>
+    <desc>MS45X001 (457LO02S) launch control / NLS / rolling anti-lag. Author: Daniel_F. K-Line 125000 8E1. Not tested in a vehicle.</desc>
     <author>Daniel_F.</author>
     <baud>125000</baud>
     <parity>2</parity>
@@ -12,7 +12,7 @@
     <connectcmd>CONNECT</connectcmd>
     <monitorcmd>MONITORMACRO</monitorcmd>
   </ADXHEADER>
-  <ADXVALUE id="N" idhash="0x86F3491B" title="Drehzahl">
+  <ADXVALUE id="N" idhash="0x86F3491B" title="Engine speed">
     <desc>n</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>rpm</units>
@@ -24,7 +24,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="VS" idhash="0xDE6A9030" title="Geschwindigkeit">
+  <ADXVALUE id="VS" idhash="0xDE6A9030" title="Vehicle speed">
     <desc>vs</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>km/h</units>
@@ -35,7 +35,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="PV_AV" idhash="0xC5624A74" title="Fahrpedal">
+  <ADXVALUE id="PV_AV" idhash="0xC5624A74" title="Accelerator pedal">
     <desc>pv_av</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>%</units>
@@ -46,7 +46,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="LV_CS" idhash="0x4761B075" title="Kupplungsschalter (1 = getreten, pruefen)">
+  <ADXVALUE id="LV_CS" idhash="0x4761B075" title="Clutch switch (1 = pressed, verify)">
     <desc>lv_cs</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>0/1</units>
@@ -57,7 +57,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="CRU_MAIN" idhash="0x520FDB83" title="Tempomat-Hauptschalter">
+  <ADXVALUE id="CRU_MAIN" idhash="0x520FDB83" title="Cruise control main switch">
     <desc>cru_main</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>0/1</units>
@@ -68,7 +68,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="GEAR" idhash="0xA6737119" title="Gang">
+  <ADXVALUE id="GEAR" idhash="0xA6737119" title="Gear">
     <desc>gear</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>-</units>
@@ -79,7 +79,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="TCO" idhash="0xCD46A91B" title="Kuehlmittel">
+  <ADXVALUE id="TCO" idhash="0xCD46A91B" title="Coolant temperature">
     <desc>tco</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>degC</units>
@@ -90,7 +90,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="IGA_IGC0" idhash="0x519D14BF" title="Zuendwinkel Zyl. 0">
+  <ADXVALUE id="IGA_IGC0" idhash="0x519D14BF" title="Ignition angle cyl. 0">
     <desc>iga_igc0</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>degCRK</units>
@@ -101,7 +101,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="N_MAX_THD" idhash="0x965BAECD" title="Drehzahlgrenze Serie">
+  <ADXVALUE id="N_MAX_THD" idhash="0x965BAECD" title="Stock rev limit">
     <desc>n_max_thd</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>rpm</units>
@@ -113,7 +113,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="LV_FCUT" idhash="0x8295B55D" title="Schubabschaltung durch Drehzahlgrenze">
+  <ADXVALUE id="LV_FCUT" idhash="0x8295B55D" title="Fuel cut by rev limiter">
     <desc>lv_fcut</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>0/1</units>
@@ -124,7 +124,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="LC_STATE" idhash="0x87CEB710" title="Zustand: 0 aus, 1 LC, 2 NLS">
+  <ADXVALUE id="LC_STATE" idhash="0x87CEB710" title="State: 0 off, 1 LC, 2 NLS">
     <desc>lc_state</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>-</units>
@@ -135,7 +135,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="LC_GEAR" idhash="0x8D326762" title="Gemerkter Gang">
+  <ADXVALUE id="LC_GEAR" idhash="0x8D326762" title="Stored gear">
     <desc>lc_gear</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>-</units>
@@ -146,7 +146,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="LC_RTD" idhash="0x14556928" title="Ruecknahmefaktor">
+  <ADXVALUE id="LC_RTD" idhash="0x14556928" title="Retard factor">
     <desc>lc_rtd</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>-</units>
@@ -157,7 +157,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="LC_CUT" idhash="0x143486E8" title="Begrenzung aktiv">
+  <ADXVALUE id="LC_CUT" idhash="0x143486E8" title="Limiter active">
     <desc>lc_cut</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>0/1</units>
@@ -168,7 +168,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="LC_DIS" idhash="0x1423F5E8" title="Zuendung ausgeblendet (Zylinder-Bitmaske)">
+  <ADXVALUE id="LC_DIS" idhash="0x1423F5E8" title="Ignition cut (cylinder bit mask)">
     <desc>lc_dis</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>-</units>
@@ -179,7 +179,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="LC_FMASK" idhash="0x500F50B0" title="Einspritzung ausgeblendet (Zylinder-Bitmaske)">
+  <ADXVALUE id="LC_FMASK" idhash="0x500F50B0" title="Injection cut (cylinder bit mask)">
     <desc>lc_fmask</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>-</units>
@@ -190,7 +190,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="LC_HOLD" idhash="0x8AC16E82" title="Ueberwachungen aus (Restsegmente)">
+  <ADXVALUE id="LC_HOLD" idhash="0x8AC16E82" title="Monitors off (segments remaining)">
     <desc>lc_hold</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>-</units>
@@ -201,7 +201,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="LC_TIGC" idhash="0x839CEBC2" title="Summe Zuendausblendung">
+  <ADXVALUE id="LC_TIGC" idhash="0x839CEBC2" title="Total ignition cut time">
     <desc>lc_tigc</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>s</units>
@@ -213,7 +213,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="LC_NLIM" idhash="0x8FFB46C2" title="Grenze LC/NLS/RAL">
+  <ADXVALUE id="LC_NLIM" idhash="0x8FFB46C2" title="LC/NLS/RAL limit">
     <desc>lc_nlim</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>rpm</units>
@@ -225,7 +225,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="LC_TYPE" idhash="0x83CBF242" title="Begrenzerart aktiv (0/1/2)">
+  <ADXVALUE id="LC_TYPE" idhash="0x83CBF242" title="Active limiter type (0/1/2)">
     <desc>lc_type</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>-</units>
@@ -236,7 +236,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="LC_LAMB" idhash="0x81392A22" title="Lambdaziel">
+  <ADXVALUE id="LC_LAMB" idhash="0x81392A22" title="Lambda target">
     <desc>lc_lamb</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>lambda</units>
@@ -248,7 +248,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="LAMB_SP" idhash="0x1E55A8FC" title="Lambdasollwert">
+  <ADXVALUE id="LAMB_SP" idhash="0x1E55A8FC" title="Lambda setpoint">
     <desc>lamb_sp</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>lambda</units>
@@ -260,7 +260,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="INH_IV" idhash="0xB4747FF3" title="Ventile gesperrt (Bitmaske)">
+  <ADXVALUE id="INH_IV" idhash="0xB4747FF3" title="Injectors disabled (bit mask)">
     <desc>inh_iv</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>-</units>
@@ -271,7 +271,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="LV_AT" idhash="0x47624F75" title="Automatik erkannt">
+  <ADXVALUE id="LV_AT" idhash="0x47624F75" title="Automatic gearbox detected">
     <desc>lv_at</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>0/1</units>
@@ -282,7 +282,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="LV_VAR_AMT" idhash="0x43CB30F5" title="SMG/AMT erkannt">
+  <ADXVALUE id="LV_VAR_AMT" idhash="0x43CB30F5" title="SMG/AMT detected">
     <desc>lv_var_amt</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>0/1</units>
@@ -293,7 +293,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="MSW_RAW" idhash="0xE8E6E7E1" title="Lenkradtaste roh (252/253 = Minus)">
+  <ADXVALUE id="MSW_RAW" idhash="0xE8E6E7E1" title="Steering wheel button raw (252/253 = minus)">
     <desc>msw_raw</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>-</units>
@@ -304,7 +304,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="LC_RAL" idhash="0x1457C348" title="Rolling Anti-Lag aktiv">
+  <ADXVALUE id="LC_RAL" idhash="0x1457C348" title="Rolling anti-lag active">
     <desc>lc_ral</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>0/1</units>
@@ -315,7 +315,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="T_RAL" idhash="0x14E24AD5" title="Dauer RAL">
+  <ADXVALUE id="T_RAL" idhash="0x14E24AD5" title="RAL duration">
     <desc>t_ral</desc>
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>s</units>
@@ -331,30 +331,30 @@
     <silencelen>30</silencelen>
     <totaltimeout>0</totaltimeout>
   </ADXCLISTENSILENCE>
-  <ADXCSENDCOMMAND id="DEFINE" idhash="0x062D65FD" title="Messwertliste definieren">
+  <ADXCSENDCOMMAND id="DEFINE" idhash="0x062D65FD" title="Define measurement list">
     <bytestring size="0xAF">B812F1AA2CF00301023FCC040303013FD85B0304013FD78E0305013FD8390306013FDA870307013FD8340308013FD7B80309013FD881030A023FCC1A030C013FD783030D013FF744030E013FF746030F013FF7470310013FF7480311013FF7490312013FF74A0313013FF74B0314023FF74E0316023FF7500318013FF7520319023FF758031B023FCB9C031D013FD8F6031E013FD61B031F013FD6460320013FDBDE0321013FF7530322023FF75476</bytestring>
   </ADXCSENDCOMMAND>
-  <ADXCLISTENPACKET id="DEFREPLY" idhash="0x1E6C5D79" title="Antwort Definition" flags="0x00000004">
+  <ADXCLISTENPACKET id="DEFREPLY" idhash="0x1E6C5D79" title="Reply definition" flags="0x00000004">
     <listentimeout>500</listentimeout>
     <packetbodylength>128</packetbodylength>
     <packetoffsetinbody>0</packetoffsetinbody>
     <packetsize>128</packetsize>
   </ADXCLISTENPACKET>
-  <ADXCSENDCOMMAND id="SETBAUD" idhash="0xE65BB810" title="Baudrate umschalten">
+  <ADXCSENDCOMMAND id="SETBAUD" idhash="0xE65BB810" title="Switch baud rate">
     <baud>9600</baud>
     <bytestring size="0xB">B812F10610810601E8486B</bytestring>
   </ADXCSENDCOMMAND>
-  <ADXCLISTENPACKET id="BAUDREPLY" idhash="0x5AA89C38" title="Antwort Baudrate" flags="0x00000004">
+  <ADXCLISTENPACKET id="BAUDREPLY" idhash="0x5AA89C38" title="Reply baud rate" flags="0x00000004">
     <baud>9600</baud>
     <listentimeout>500</listentimeout>
     <packetbodylength>22</packetbodylength>
     <packetoffsetinbody>0</packetoffsetinbody>
     <packetsize>22</packetsize>
   </ADXCLISTENPACKET>
-  <ADXCSENDCOMMAND id="REQUEST" idhash="0x3A613099" title="Messwerte anfordern">
+  <ADXCSENDCOMMAND id="REQUEST" idhash="0x3A613099" title="Request values">
     <bytestring size="0x7">B812F10221F088</bytestring>
   </ADXCSENDCOMMAND>
-  <ADXCLISTENPACKET id="REPLY" idhash="0x364EC654" title="Messwerte" flags="0x00000001">
+  <ADXCLISTENPACKET id="REPLY" idhash="0x364EC654" title="Values" flags="0x00000001">
     <listentimeout>500</listentimeout>
     <packetbodylength>42</packetbodylength>
     <packetoffsetinbody>6</packetoffsetinbody>

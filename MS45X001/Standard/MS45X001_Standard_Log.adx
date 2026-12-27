@@ -6,7 +6,7 @@
     <objectcount>153</objectcount>
     <userversion>1.0</userversion>
     <author>Daniel_F.</author>
-    <desc>MS45.1 457LO02S Extended Log. Serien-Firmware (SID 2C/21), K-Line 125000 8E1. RAM-Adressen nur fuer 457LO02S. Nicht am Fahrzeug getestet.</desc>
+    <desc>MS45.1 457LO02S extended log. Stock services (SID 2C/21), K-Line 125000 8E1. RAM addresses for 457LO02S only. Not tested in a vehicle.</desc>
     <baud>125000</baud>
     <parity>2</parity>
     <DEFAULTS datasizeinbits="8" sigdigits="2" outputtype="3" baud="0" signed="0" lsbfirst="0" float="0" />
@@ -1782,7 +1782,7 @@
 
   <ADXLISTVIEW id="MAINLIST" idhash="0x7F6896CC" title="Main List">
     <entrycount>77</entrycount>
-    <ADXLVENTRY entrytype="1" flags="0x00000001" title="Lambda und Fuel Trim" />
+    <ADXLVENTRY entrytype="1" flags="0x00000001" title="Lambda and fuel trim" />
     <ADXLVENTRY entrytype="0" itemidhash="0xC62E1423" />
     <ADXLVENTRY entrytype="0" itemidhash="0xC62D4023" />
     <ADXLVENTRY entrytype="0" itemidhash="0xA655D8EA" />
@@ -2514,34 +2514,34 @@
     <totaltimeout>0</totaltimeout>
   </ADXCLISTENSILENCE>
 
-  <ADXCSENDCOMMAND id="CLEAR" idhash="0xB536DD55" title="Messwertliste loeschen">
+  <ADXCSENDCOMMAND id="CLEAR" idhash="0xB536DD55" title="Clear measurement list">
     <bytestring size="0x8">B812F1032CF00480</bytestring>
   </ADXCSENDCOMMAND>
 
-  <ADXCLISTENPACKET id="CLEARREPLY" idhash="0x029CC4DB" title="Antwort Loeschen" flags="0x00000004">
+  <ADXCLISTENPACKET id="CLEARREPLY" idhash="0x029CC4DB" title="Reply clear" flags="0x00000004">
     <listentimeout>500</listentimeout>
     <packetbodylength>15</packetbodylength>
     <packetoffsetinbody>0</packetoffsetinbody>
     <packetsize>15</packetsize>
   </ADXCLISTENPACKET>
 
-  <ADXCSENDCOMMAND id="DEFINE" idhash="0x062D65FD" title="Messwertliste definieren">
+  <ADXCSENDCOMMAND id="DEFINE" idhash="0x062D65FD" title="Define measurement list">
     <bytestring size="0x103">B812F1FE2CF00301013FB2790302073FB8300309013FBB44030A013FBC5C030B103FBDCC031B103FBE40032B023FBEFA032D013FBFE4032E023FBFF80330063FC1CE0336103FC3040346103FC3780356023FC4320358013FC51C0359023FC530035B063FC7060361023FCAB803630A3FCADC036D023FCB18036F023FCB5A0371023FCC040373043FCCBA0377083FCDBC037F1C3FCDDE039B043FCEDC039F023FCEF003A1023FCF7C03A3023FD62703A5013FD65203A6013FD71603A7013FD78E03A8133FD7B803BB063FD7EA03C1013FD83403C2013FD84003C30D3FD84F03D0013FD86703D1153FD87203E6053FD90A03EB0A3FD92203F5023FD9FD03F7013FDA7D07</bytestring>
   </ADXCSENDCOMMAND>
 
-  <ADXCLISTENPACKET id="DEFREPLY" idhash="0x1E6C5D79" title="Antwort Definition" flags="0x00000004">
+  <ADXCLISTENPACKET id="DEFREPLY" idhash="0x1E6C5D79" title="Reply definition" flags="0x00000004">
     <listentimeout>500</listentimeout>
     <packetbodylength>266</packetbodylength>
     <packetoffsetinbody>0</packetoffsetinbody>
     <packetsize>266</packetsize>
   </ADXCLISTENPACKET>
 
-  <ADXCSENDCOMMAND id="SETBAUD" idhash="0xE65BB810" title="Baudrate umschalten">
+  <ADXCSENDCOMMAND id="SETBAUD" idhash="0xE65BB810" title="Switch baud rate">
     <baud>9600</baud>
     <bytestring size="0xB">B812F10610810601E8486B</bytestring>
   </ADXCSENDCOMMAND>
 
-  <ADXCLISTENPACKET id="BAUDREPLY" idhash="0x5AA89C38" title="Antwort Baudrate" flags="0x00000004">
+  <ADXCLISTENPACKET id="BAUDREPLY" idhash="0x5AA89C38" title="Reply baud rate" flags="0x00000004">
     <baud>9600</baud>
     <listentimeout>500</listentimeout>
     <packetbodylength>22</packetbodylength>
@@ -2549,11 +2549,11 @@
     <packetsize>22</packetsize>
   </ADXCLISTENPACKET>
 
-  <ADXCSENDCOMMAND id="REQUEST" idhash="0x3A613099" title="Messwerte anfordern">
+  <ADXCSENDCOMMAND id="REQUEST" idhash="0x3A613099" title="Request values">
     <bytestring size="0x7">B812F10221F088</bytestring>
   </ADXCSENDCOMMAND>
 
-  <ADXCLISTENPACKET id="REPLY" idhash="0x364EC654" title="Messwerte" flags="0x00000001">
+  <ADXCLISTENPACKET id="REPLY" idhash="0x364EC654" title="Measured values" flags="0x00000001">
     <listentimeout>500</listentimeout>
     <packetbodylength>254</packetbodylength>
     <packetoffsetinbody>6</packetoffsetinbody>

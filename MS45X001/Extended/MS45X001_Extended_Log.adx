@@ -6,7 +6,7 @@
     <objectcount>151</objectcount>
     <userversion>1.0</userversion>
     <author>Daniel_F.</author>
-    <desc>NUR mit Load-Limit-Erweiterung (Lastwerte Faktor 2). MS45.1 457LO02S Extended Log, Serien-Firmware (SID 2C/21), K-Line 125000 8E1. RAM-Adressen nur fuer 457LO02S. Nicht am Fahrzeug getestet.</desc>
+    <desc>ONLY with the load limit extension (load values factor 2). MS45.1 457LO02S extended log, stock services (SID 2C/21), K-Line 125000 8E1. RAM addresses for 457LO02S only. Not tested in a vehicle.</desc>
     <baud>125000</baud>
     <parity>2</parity>
     <DEFAULTS datasizeinbits="8" sigdigits="2" outputtype="3" baud="0" signed="0" lsbfirst="0" float="0" />
@@ -2432,34 +2432,34 @@
     <totaltimeout>0</totaltimeout>
   </ADXCLISTENSILENCE>
 
-  <ADXCSENDCOMMAND id="CLEAR" idhash="0xB536DD55" title="Messwertliste loeschen">
+  <ADXCSENDCOMMAND id="CLEAR" idhash="0xB536DD55" title="Clear measurement list">
     <bytestring size="0x8">B812F1032CF00480</bytestring>
   </ADXCSENDCOMMAND>
 
-  <ADXCLISTENPACKET id="CLEARREPLY" idhash="0x029CC4DB" title="Antwort Loeschen" flags="0x00000004">
+  <ADXCLISTENPACKET id="CLEARREPLY" idhash="0x029CC4DB" title="Reply clear" flags="0x00000004">
     <listentimeout>500</listentimeout>
     <packetbodylength>15</packetbodylength>
     <packetoffsetinbody>0</packetoffsetinbody>
     <packetsize>15</packetsize>
   </ADXCLISTENPACKET>
 
-  <ADXCSENDCOMMAND id="DEFINE" idhash="0x062D65FD" title="Messwertliste definieren">
+  <ADXCSENDCOMMAND id="DEFINE" idhash="0x062D65FD" title="Define measurement list">
     <bytestring size="0x103">B812F1FE2CF00301013FB2790302073FB8300309013FBB44030A013FBC5C030B083FBE480313023FBEFA0315013FBF180316013FBF300317083FC380031F023FC4320321013FC4500322013FC4680323023FCAB803250A3FCADC032F023FCB180331023FCB5A0333023FCC040335043FCCBA03390A3FCCD20343083FCDBC034B1C3FCDDE0367043FCEDC036B023FCEF0036D023FCF7C036F023FD6270371013FD6520372013FD7160373013FD78E0374023FD7A10376133FD7B80389063FD7EA038F013FD8340390013FD8400391023FD84F0393013FD85B0394013FD8670395153FD87203AA053FD90A03AF0A3FD92203B9023FD9FD03BB0B3FDA7D03C6013FDF9A1A</bytestring>
   </ADXCSENDCOMMAND>
 
-  <ADXCLISTENPACKET id="DEFREPLY" idhash="0x1E6C5D79" title="Antwort Definition" flags="0x00000004">
+  <ADXCLISTENPACKET id="DEFREPLY" idhash="0x1E6C5D79" title="Reply definition" flags="0x00000004">
     <listentimeout>500</listentimeout>
     <packetbodylength>266</packetbodylength>
     <packetoffsetinbody>0</packetoffsetinbody>
     <packetsize>266</packetsize>
   </ADXCLISTENPACKET>
 
-  <ADXCSENDCOMMAND id="SETBAUD" idhash="0xE65BB810" title="Baudrate umschalten">
+  <ADXCSENDCOMMAND id="SETBAUD" idhash="0xE65BB810" title="Switch baud rate">
     <baud>9600</baud>
     <bytestring size="0xB">B812F10610810601E8486B</bytestring>
   </ADXCSENDCOMMAND>
 
-  <ADXCLISTENPACKET id="BAUDREPLY" idhash="0x5AA89C38" title="Antwort Baudrate" flags="0x00000004">
+  <ADXCLISTENPACKET id="BAUDREPLY" idhash="0x5AA89C38" title="Reply baud rate" flags="0x00000004">
     <baud>9600</baud>
     <listentimeout>500</listentimeout>
     <packetbodylength>22</packetbodylength>
@@ -2467,11 +2467,11 @@
     <packetsize>22</packetsize>
   </ADXCLISTENPACKET>
 
-  <ADXCSENDCOMMAND id="REQUEST" idhash="0x3A613099" title="Messwerte anfordern">
+  <ADXCSENDCOMMAND id="REQUEST" idhash="0x3A613099" title="Request values">
     <bytestring size="0x7">B812F10221F088</bytestring>
   </ADXCSENDCOMMAND>
 
-  <ADXCLISTENPACKET id="REPLY" idhash="0x364EC654" title="Messwerte" flags="0x00000001">
+  <ADXCLISTENPACKET id="REPLY" idhash="0x364EC654" title="Measured values" flags="0x00000001">
     <listentimeout>500</listentimeout>
     <packetbodylength>205</packetbodylength>
     <packetoffsetinbody>6</packetoffsetinbody>

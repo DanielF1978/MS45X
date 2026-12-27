@@ -159,9 +159,8 @@ Limits of the guard:
 | `Standard/…_Log.adx`, `Extended/…_Log.adx` | General logging for each variant |
 | `MS45X001_Status.adx` | Guard status `cfg_status`, must be 0 |
 | `MS45.1_457LO02S_LCNLS.adx` | Launch control, NLS, rolling anti-lag |
-| `MS45.1_457LO02S_Zwischengas.adx` | Rev matching |
+| `MS45.1_457LO02S_Rev_Matching.adx` | Rev matching |
 | `Extended/MS45.1_457LO02S_BOOST_PID_Log.adx` | Boost controller tuning (preferred) |
-| `Extended/MS45.1_457LO02S_BOOST_Log_Small.adx` | Smaller boost log; switch the ignition off and on if another measurement list was set before |
 
 ### MS45X Logger (browser)
 

@@ -4,7 +4,7 @@
     <flags>0x10000</flags>
     <objectcount>30</objectcount>
     <userversion>1.0</userversion>
-    <desc>MS45X001 Status-Log: cfg_status 0 = alles in Ordnung. Nicht am Fahrzeug getestet.</desc>
+    <desc>MS45X001 status log: cfg_status 0 = everything OK. Not tested in a vehicle.</desc>
     <author>Daniel_F.</author>
     <baud>125000</baud>
     <parity>2</parity>
@@ -12,7 +12,7 @@
     <connectcmd>CONNECT</connectcmd>
     <monitorcmd>MONITORMACRO</monitorcmd>
   </ADXHEADER>
-  <ADXVALUE id="CFG_STATUS" idhash="0x61EEF708" title="Konfigurationsstatus (0 = OK)">
+  <ADXVALUE id="CFG_STATUS" idhash="0x61EEF708" title="Configuration status (0 = OK)">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>-</units>
     <packetoffset>0x0</packetoffset>
@@ -23,7 +23,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="N" idhash="0x86F3491B" title="Drehzahl">
+  <ADXVALUE id="N" idhash="0x86F3491B" title="Engine speed">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>1/min</units>
     <packetoffset>0x2</packetoffset>
@@ -34,7 +34,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="TPS" idhash="0xCD44515B" title="Drosselklappe">
+  <ADXVALUE id="TPS" idhash="0xCD44515B" title="Throttle">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>Grad TPS</units>
     <packetoffset>0x4</packetoffset>
@@ -45,7 +45,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="MAP_MEAS" idhash="0x520459E6" title="MAP Rohwert (nur Lastquelle MAP)">
+  <ADXVALUE id="MAP_MEAS" idhash="0x520459E6" title="MAP raw value (load source MAP only)">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>-</units>
     <packetoffset>0x6</packetoffset>
@@ -56,7 +56,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="MAP_OK" idhash="0xA9979E5D" title="MAP Signal gueltig">
+  <ADXVALUE id="MAP_OK" idhash="0xA9979E5D" title="MAP signal valid">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>-</units>
     <packetoffset>0x8</packetoffset>
@@ -66,7 +66,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="LPG" idhash="0xCD52C3FB" title="LPG-Flag">
+  <ADXVALUE id="LPG" idhash="0xCD52C3FB" title="LPG flag">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>-</units>
     <packetoffset>0x9</packetoffset>
@@ -76,7 +76,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXVALUE id="BCUT" idhash="0xAF64A339" title="Boost-Schnitt (165 = aktiv)">
+  <ADXVALUE id="BCUT" idhash="0xAF64A339" title="Boost fuel cut (165 = active)">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <units>-</units>
     <packetoffset>0xA</packetoffset>
@@ -86,7 +86,7 @@
       <VAR varID="X" type="native" />
     </MATH>
   </ADXVALUE>
-  <ADXBITMASK id="CFG_BIT0" idhash="0x12095046" title="FEHLER Tune passt nicht zum Programm">
+  <ADXBITMASK id="CFG_BIT0" idhash="0x12095046" title="ERROR tune does not match program">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <truestring>JA</truestring>
     <falsestring>nein</falsestring>
@@ -97,7 +97,7 @@
     <bitop>AND</bitop>
     <result>0x00000001</result>
   </ADXBITMASK>
-  <ADXBITMASK id="CFG_BIT1" idhash="0x12095E06" title="FEHLER lc_var_bn2000">
+  <ADXBITMASK id="CFG_BIT1" idhash="0x12095E06" title="ERROR lc_var_bn2000">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <truestring>JA</truestring>
     <falsestring>nein</falsestring>
@@ -108,7 +108,7 @@
     <bitop>AND</bitop>
     <result>0x00000002</result>
   </ADXBITMASK>
-  <ADXBITMASK id="CFG_BIT2" idhash="0x120944A6" title="FEHLER ungueltiger Schalterwert">
+  <ADXBITMASK id="CFG_BIT2" idhash="0x120944A6" title="ERROR invalid switch value">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <truestring>JA</truestring>
     <falsestring>nein</falsestring>
@@ -119,7 +119,7 @@
     <bitop>AND</bitop>
     <result>0x00000004</result>
   </ADXBITMASK>
-  <ADXBITMASK id="CFG_BIT3" idhash="0x12095BA6" title="FEHLER Boost ohne gemessene Last">
+  <ADXBITMASK id="CFG_BIT3" idhash="0x12095BA6" title="ERROR boost without measured load">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <truestring>JA</truestring>
     <falsestring>nein</falsestring>
@@ -130,7 +130,7 @@
     <bitop>AND</bitop>
     <result>0x00000008</result>
   </ADXBITMASK>
-  <ADXBITMASK id="CFG_BIT4" idhash="0x120959A6" title="FEHLER Boost ohne Schubschnitt">
+  <ADXBITMASK id="CFG_BIT4" idhash="0x120959A6" title="ERROR boost without overrun/boost cut">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <truestring>JA</truestring>
     <falsestring>nein</falsestring>
@@ -141,7 +141,7 @@
     <bitop>AND</bitop>
     <result>0x00000010</result>
   </ADXBITMASK>
-  <ADXBITMASK id="CFG_BIT5" idhash="0x12094EC6" title="FEHLER Boost mit Serien-HFM">
+  <ADXBITMASK id="CFG_BIT5" idhash="0x12094EC6" title="ERROR boost with stock HFM">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <truestring>JA</truestring>
     <falsestring>nein</falsestring>
@@ -152,7 +152,7 @@
     <bitop>AND</bitop>
     <result>0x00000020</result>
   </ADXBITMASK>
-  <ADXBITMASK id="CFG_BIT6" idhash="0x12094D66" title="FEHLER Zuendausblendung und LC/NLS/RAL Art 0">
+  <ADXBITMASK id="CFG_BIT6" idhash="0x12094D66" title="ERROR ignition cut and LC/NLS/RAL type 0">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <truestring>JA</truestring>
     <falsestring>nein</falsestring>
@@ -163,7 +163,7 @@
     <bitop>AND</bitop>
     <result>0x00000040</result>
   </ADXBITMASK>
-  <ADXBITMASK id="CFG_BIT7" idhash="0x12095726" title="FEHLER Zwischengas-Konfiguration">
+  <ADXBITMASK id="CFG_BIT7" idhash="0x12095726" title="ERROR rev matching configuration">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <truestring>JA</truestring>
     <falsestring>nein</falsestring>
@@ -174,7 +174,7 @@
     <bitop>AND</bitop>
     <result>0x00000080</result>
   </ADXBITMASK>
-  <ADXBITMASK id="CFG_BIT8" idhash="0x12095A66" title="Warnung LPG ohne Eingang">
+  <ADXBITMASK id="CFG_BIT8" idhash="0x12095A66" title="WARNING LPG without input">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <truestring>JA</truestring>
     <falsestring>nein</falsestring>
@@ -185,7 +185,7 @@
     <bitop>AND</bitop>
     <result>0x00000001</result>
   </ADXBITMASK>
-  <ADXBITMASK id="CFG_BIT9" idhash="0x12094D26" title="Warnung Messwertlast ohne passende Lastquelle">
+  <ADXBITMASK id="CFG_BIT9" idhash="0x12094D26" title="WARNING measured load without matching load source">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <truestring>JA</truestring>
     <falsestring>nein</falsestring>
@@ -196,7 +196,7 @@
     <bitop>AND</bitop>
     <result>0x00000002</result>
   </ADXBITMASK>
-  <ADXBITMASK id="CFG_BIT10" idhash="0x412BC3E2" title="Warnung Boost-Regelung ohne MAP-Ueberwachung">
+  <ADXBITMASK id="CFG_BIT10" idhash="0x412BC3E2" title="WARNING boost control without MAP monitoring">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <truestring>JA</truestring>
     <falsestring>nein</falsestring>
@@ -207,7 +207,7 @@
     <bitop>AND</bitop>
     <result>0x00000004</result>
   </ADXBITMASK>
-  <ADXBITMASK id="CFG_BIT11" idhash="0x412BCDA2" title="Warnung E85-Mischung ohne Flex Fuel">
+  <ADXBITMASK id="CFG_BIT11" idhash="0x412BCDA2" title="WARNING E85 blend without flex fuel">
     <parentcmdidhash>0x364EC654</parentcmdidhash>
     <truestring>JA</truestring>
     <falsestring>nein</falsestring>
@@ -238,39 +238,39 @@
     <silencelen>30</silencelen>
     <totaltimeout>0</totaltimeout>
   </ADXCLISTENSILENCE>
-  <ADXCSENDCOMMAND id="CLEAR" idhash="0xB536DD55" title="Messwertliste loeschen">
+  <ADXCSENDCOMMAND id="CLEAR" idhash="0xB536DD55" title="Clear measurement list">
     <bytestring size="0x8">B812F1032CF00480</bytestring>
   </ADXCSENDCOMMAND>
-  <ADXCLISTENPACKET id="CLEARREPLY" idhash="0x029CC4DB" title="Antwort Loeschen" flags="0x00000004">
+  <ADXCLISTENPACKET id="CLEARREPLY" idhash="0x029CC4DB" title="Reply clear" flags="0x00000004">
     <listentimeout>500</listentimeout>
     <packetbodylength>15</packetbodylength>
     <packetoffsetinbody>0</packetoffsetinbody>
     <packetsize>15</packetsize>
   </ADXCLISTENPACKET>
-  <ADXCSENDCOMMAND id="DEFINE" idhash="0x062D65FD" title="Messwertliste definieren">
+  <ADXCSENDCOMMAND id="DEFINE" idhash="0x062D65FD" title="Define measurement list">
     <bytestring size="0x31">B812F12C2CF00301023FF7800303023FCC040305023FCEF00307023FF7080309013FF70C030A013FF601030B013FF6607A</bytestring>
   </ADXCSENDCOMMAND>
-  <ADXCLISTENPACKET id="DEFREPLY" idhash="0x1E6C5D79" title="Antwort Definition" flags="0x00000004">
+  <ADXCLISTENPACKET id="DEFREPLY" idhash="0x1E6C5D79" title="Reply definition" flags="0x00000004">
     <listentimeout>500</listentimeout>
     <packetbodylength>56</packetbodylength>
     <packetoffsetinbody>0</packetoffsetinbody>
     <packetsize>56</packetsize>
   </ADXCLISTENPACKET>
-  <ADXCSENDCOMMAND id="SETBAUD" idhash="0xE65BB810" title="Baudrate umschalten">
+  <ADXCSENDCOMMAND id="SETBAUD" idhash="0xE65BB810" title="Switch baud rate">
     <baud>9600</baud>
     <bytestring size="0xB">B812F10610810601E8486B</bytestring>
   </ADXCSENDCOMMAND>
-  <ADXCLISTENPACKET id="BAUDREPLY" idhash="0x5AA89C38" title="Antwort Baudrate" flags="0x00000004">
+  <ADXCLISTENPACKET id="BAUDREPLY" idhash="0x5AA89C38" title="Reply baud rate" flags="0x00000004">
     <baud>9600</baud>
     <listentimeout>500</listentimeout>
     <packetbodylength>22</packetbodylength>
     <packetoffsetinbody>0</packetoffsetinbody>
     <packetsize>22</packetsize>
   </ADXCLISTENPACKET>
-  <ADXCSENDCOMMAND id="REQUEST" idhash="0x3A613099" title="Messwerte anfordern">
+  <ADXCSENDCOMMAND id="REQUEST" idhash="0x3A613099" title="Request values">
     <bytestring size="0x7">B812F10221F088</bytestring>
   </ADXCSENDCOMMAND>
-  <ADXCLISTENPACKET id="REPLY" idhash="0x364EC654" title="Messwerte" flags="0x00000001">
+  <ADXCLISTENPACKET id="REPLY" idhash="0x364EC654" title="Measured values" flags="0x00000001">
     <listentimeout>500</listentimeout>
     <packetbodylength>18</packetbodylength>
     <packetoffsetinbody>6</packetoffsetinbody>
