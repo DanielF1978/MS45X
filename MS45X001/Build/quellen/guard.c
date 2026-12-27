@@ -41,7 +41,7 @@ u32 guard_check(void)
     if (!e) {
         if (bad(0x15700,3) | bad(0x15900,3) | bad(0x15710,2) | bad(0x15500,1) | bad(0x15520,1) |
             bad(0x15A00,2) | bad(0x15A01,2) | bad(0x15A08,2) | bad(0x15A09,2) | bad(0x15A1A,1) |
-            bad(0x15603,1) | bad(0x15D00,1) | bad(0x1561,5) | bad(0x16100,1) | bad(0x16101,1) |
+            bad(0x15603,1) | bad(0x15D00,2) | bad(0x1561,5) | bad(0x16100,1) | bad(0x16101,1) |
             bad(0x15A21,2) | bad(0x15A24,1) | bad(0x15A26,1) | bad(0x15A29,1) | bad(0x15A2A,1) |
             bad(0x16504,1) | bad(0x1650C,1) | bad(0x16804,1) | bad(0x16B00,2))
             e |= E_VALUE;
@@ -52,7 +52,7 @@ u32 guard_check(void)
             e |= E_ZGAMT;
         if (C8(0x15603) == 1 && (C8(0x15600) > 22 || *(volatile u32 *)0xFFE5560Cu == 0))
             e |= W_LPG;
-        if (C8(0x15A2A) == 1 && C8(0x15D00) != 1 && (C8(0x15A00) | C8(0x15A08) | C8(0x15A1A)))
+        if (C8(0x15A2A) == 1 && C8(0x15D00) == 0 && (C8(0x15A00) | C8(0x15A08) | C8(0x15A1A)))
             e |= W_E85;
 #ifdef EXT
         {

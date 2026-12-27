@@ -92,6 +92,9 @@ All switches are in the XDF category **00 START HERE**. As delivered they are of
 
 ### Flex Fuel
 - Ethanol sensor evaluation with fuel correction and enrichment
+- Sensor type selectable with `c_conf_ff` (same address, existing tunes keep working): 0 = off, 1 = 0–5 V sensor on the ADC input `c_ff_ch`, 2 = 50–150 Hz frequency sensor on X60003-19. A change takes effect after switching the ignition off and on
+- With `c_conf_ff` = 2 the BSD communication of generator and oil level sensor is switched off, because X60003-19 is the BSD pin
+- **Do not connect a frequency sensor before the input circuit has been measured.** This mode has only been tested in an emulator with a hand-made TPU model
 - Ignition angle blended between the petrol maps and E100 maps (`ip_iga_bas_e100`, `ip_iga_ref_e100`), sub-switch `c_ff_iga_conf` (delivered as 1, acts only with flex fuel on)
 - The E100 maps are calculated starting values (at most +3° over RON98), **not tested on an engine**: calibrate on a dyno with knock monitoring
 - VANOS and boost are not interpolated; check injector and pump capacity

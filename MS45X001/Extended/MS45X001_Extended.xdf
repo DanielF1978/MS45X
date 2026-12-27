@@ -132673,7 +132673,7 @@ New ignition maps (LPG, E100) are starting values and have NOT been tested on an
   </XDFCONSTANT>
 <XDFCONSTANT uniqueid="0x7D00" flags="0x0">
     <title>c_conf_ff</title>
-    <description>FLEX FUEL. 0 = off. 1 = evaluate ethanol sensor. Also blends the ignition maps by ethanol content (ip_iga_bas_e100 / ip_iga_ref_e100, calibrate on a dyno first). No function while LPG is active.</description>
+    <description>FLEX FUEL sensor type. 0 = off. 1 = 0-5 V sensor on ADC input c_ff_ch. 2 = frequency sensor 50-150 Hz on X60003-19 (BSD pin; generator and oil level sensor BSD are switched off). 1 and 2 also blend the ignition maps by ethanol content (calibrate on a dyno first). No function while LPG is active. Takes effect after ignition off/on.</description>
     <CATEGORYMEM index="0" category="314" />
     <EMBEDDEDDATA mmedaddress="0x15D00" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>-</units>
@@ -132682,7 +132682,7 @@ New ignition maps (LPG, E100) are starting values and have NOT been tested on an
     <MATH equation="X">
       <VAR id="X" />
     </MATH>
-  <rangelow>0.000000</rangelow><rangehigh>1.000000</rangehigh></XDFCONSTANT>
+  <rangelow>0.000000</rangelow><rangehigh>2.000000</rangehigh></XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x7D01" flags="0x0">
     <title>c_ff_ch</title>
     <description>ADC channel: 11 = sport button (0x0B, probably X60004-1), 21/22/23 = 0x15/0x16/0x17 (pin unknown)</description>
@@ -133354,7 +133354,7 @@ New ignition maps (LPG, E100) are starting values and have NOT been tested on an
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0xA4">
     <title>c_e85_on</title>
-    <description>LC/NLS/RAL: blend lambda and ignition retard by ethanol content. 0 = off. 1 = on, requires c_conf_ff = 1.</description>
+    <description>LC/NLS/RAL: blend lambda and ignition retard by ethanol content. 0 = off. 1 = on, requires c_conf_ff = 1 or 2.</description>
     <CATEGORYMEM index="0" category="314" />
     <units>-</units>
     <decimalpl>1</decimalpl>
@@ -133910,7 +133910,7 @@ New ignition maps (LPG, E100) are starting values and have NOT been tested on an
   </XDFTABLE>
   <XDFCONSTANT uniqueid="0x0">
     <title>c_ff_iga_conf</title>
-    <description>Sub-switch, 1 by default: only effective with c_conf_ff = 1 and a valid sensor value. 1 = blend ignition angle by ethanol content, 0 = stock maps.</description>
+    <description>Sub-switch, 1 by default: only effective with c_conf_ff = 1 or 2 and a valid sensor value. 1 = blend ignition angle by ethanol content, 0 = stock maps.</description>
     <CATEGORYMEM index="0" category="314" />
     <EMBEDDEDDATA mmedaddress="0x16804" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <outputtype>2</outputtype>
