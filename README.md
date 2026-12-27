@@ -214,6 +214,20 @@ General purpose TunerPro logger over K-Line (125000 baud, 8E1). It reads only st
 
 > **Beta:** checked in an emulator only, not yet tested in a vehicle. The assignment of injection times to bank 1 / bank 2 and of the warning lamps WAL 1/2 is unconfirmed.
 
+### MS45X Logger (browser)
+
+[MS45X Logger](https://danielf1978.github.io/MS45X/MS45X001/MS45X_Logger.html) logs live in the browser over a K+DCAN cable, without TunerPro. It needs Chrome or Edge on a computer (Web Serial); no installation.
+
+- Built-in profiles: Standard, Extended and Boost PID (copies of the ADX files above); your own ADX can be loaded
+- "CID" profile with a free selection of up to 42 values, independent of the program version
+- Live tiles, up to 6 traces (30 s), value list, CSV export, simulator without a car
+- German / English user interface, switchable in the header
+- RAM address tables for MS45.1 457LL01S, LL30S, LM00S, LM01S, LN00S, LO02S and MS45.0 456BK01S, BL01S, BL30S, BM00S, BN00S, BO02S. Addresses for versions other than 457LO02S were transferred by code comparison; values that are missing are greyed out
+- MS45.0 has narrowband sensors only: the pre-cat sensor voltage is shown instead of actual lambda
+- Idea and first channel selection: a community member's MS45 terminal logger
+
+> **Beta:** tested against an emulated ECU only, **not in a vehicle**. The real sample rate is unknown.
+
 ## Installation
 
 1. Back up your program and tune.
@@ -238,6 +252,7 @@ MS45X/
 │   ├── Patcher.html      build the files in the browser
 │   ├── MS45X_Checksum_Corrector.html  check and correct monitor sums and CRCs
 │   ├── Tune_Tester.html
+│   ├── MS45X_Logger.html  live logger in the browser
 │   ├── SHA256SUMS.txt    checksums of the built package
 │   └── *.adx             status, launch control and rev matching logging
 ├── LICENSE
