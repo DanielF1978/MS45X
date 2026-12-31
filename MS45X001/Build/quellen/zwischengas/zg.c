@@ -7,6 +7,10 @@ typedef unsigned char u8; typedef signed short s16; typedef unsigned short u16;
 /* Serien-RAM */
 #define N_RPM       R16(0x3FCC04)
 #define VS          R8(0x3FD85B)
+#define VS_SENS     R16(0x3FCD82)     /* Vorstufe von VS: 1/128 km/h, alle 10 ms aus den Radimpulsen */
+#define VS_ACC      S16(0x3FE394)     /* Steigung von VS_SENS: 1/128 km/h je 10 ms */
+#define VS_FIL      R16(0x3FD0B8)     /* CAN-Ersatzwert (traege), 1/128 km/h */
+#define LV_ERR_VS   R8(0x3FDAD2)      /* Impulssignal gestoert: Serie nimmt dann VS_FIL */
 #define PV          R8(0x3FD78E)
 #define LV_CS       R8(0x3FD839)
 #define TCO         R8(0x3FD7B8)
@@ -48,10 +52,16 @@ typedef struct {                 /* RAM 0x3FF840, nur bei lc_var_bn2000 = 0 */
   u16 t_cs, t_act;                        /* +16 */
   u16 n_start; u8 t_tap, tap;             /* +20 */
   u8 armed, done, trig, count;            /* +24 */
-  u8 cand, stable, age, spare;            /* +28 Gangerkennung */
+  union {
+    struct { u8 cand, stable; };          /* +28 Gangerkennung, nur eingekuppelt */
+    u16 v;                                /* +28 Geschwindigkeit 1/128 km/h, nur bei getretener Kupplung */
+  };
+  u8 age; signed char acc;                /* +30 acc: 1/128 km/h je 10 ms, geglaettet */
 } ram_t;
 #define S ((volatile ram_t *)0x3FF840)
 #define SIG 0x5A47
+#define ACC_MAX  64     /* 0,5 km/h je 10 ms = 1,4 g: mehr ist ein blockierendes oder durchdrehendes Rad */
+#define T_DELAY  2      /* Verzug des Signals in 10-ms-Schritten (Messfenster + Taskreihenfolge) */
 
 /* block: warum gerade kein Gasstoss (fuers Log) */
 enum { B_OK, B_OFF, B_CAR, B_DISABLE, B_CLUTCH, B_TIME, B_COND, B_GEAR, B_TARGET, B_TRIG, B_OTHER, B_NORISE, B_DONE };
@@ -76,6 +86,15 @@ static void release(void)
   if (!S->state) return;
   AMT_FAST = 0; AMT_SLOW = 0; AMT_ACT = 0; AMT_REQ = 0; AMT_REQ_CAN = 0; AMT_GS = 0; AMT_STATE = 0;
   S->state = 0; S->add = 0; S->t_act = 0;
+}
+
+/* Zieldrehzahl fuer Gang g, t Schritte zu je 10 ms voraus */
+static int target_n(u8 g, int t)
+{
+  int v = S->v + S->acc * t, cap = C->n_max * 32;
+  if (v < 0) v = 0;
+  v = (int)((unsigned)v * C->ratio[g - 2] / 1280);
+  return v > cap ? cap : v;
 }
 
 /* Signale fuer Serienpfad und Ebene 2 gemeinsam setzen */
@@ -105,6 +124,11 @@ void zg_task(void)
   }
   u8 cs = LV_CS != 0, pv = PV, vs = VS, conf = C->conf;
   u16 n = N_RPM;
+  int v = LV_ERR_VS ? VS_FIL : VS_SENS, a = LV_ERR_VS ? 0 : VS_ACC;
+  if (a > ACC_MAX) a = ACC_MAX;
+  if (a < -ACC_MAX) a = -ACC_MAX;
+  a = S->acc * 3 + a;
+  S->acc = (a + (a < 0 ? -2 : 2)) / 4;
   int d = (int)n - (int)S->n_old;
   S->n_old = n;
   int rate = (S->rate * 3 + d * 16) / 4;
@@ -114,8 +138,15 @@ void zg_task(void)
 
   if (cs && !S->cs_old) {                 /* Kupplung getreten */
     S->armed = 1; S->done = 0; S->t_cs = 0; S->tap = 0;
+    S->v = v;
   }
-  if (!cs && S->cs_old) { S->gear = 0; S->stable = 0; }   /* nach dem Einkuppeln neu erkennen */
+  if (cs) {                               /* Aenderung je Schritt begrenzen, damit das Ziel bei ABS nicht springt */
+    int dv = v - (int)S->v;
+    if (dv > ACC_MAX) dv = ACC_MAX;
+    if (dv < -ACC_MAX) dv = -ACC_MAX;
+    S->v = S->v + dv;
+  }
+  if (!cs && S->cs_old) { S->gear = 0; S->cand = 0; S->stable = 0; }   /* nach dem Einkuppeln neu erkennen */
   S->cs_old = cs;
   if (!cs && C->magic == 0x5A) {          /* eingekuppelt: Gang verfolgen, beim Kuppeln eingefroren */
     u8 g = match_gear(n, vs);
@@ -142,7 +173,8 @@ void zg_task(void)
     u16 t = S->t_act + 1; S->t_act = t;
     if (!cs || pv > C->pv_tap || vs < C->vs_min || vs > C->vs_max || t >= (u16)C->t_max
         || n > (u16)C->n_max * 32 + 500) { tail(); return; }
-    int target = S->target, band = C->band * 8;
+    int target = target_n(S->gear, T_DELAY), band = C->band * 8;   /* Ziel folgt dem bremsenden Fahrzeug */
+    S->target = target;
     if (t == C->t_fail && (int)n - (int)S->n_start < C->n_fail * 8 && n + band < target) {
       S->block = B_NORISE; tail(); return;  /* Kupplung trennt nicht / Schalter haengt */
     }
@@ -165,9 +197,7 @@ void zg_task(void)
     if (LC_SIG == 0x4C43 && (LC_STATE || LC_RAL)) { S->block = B_OTHER; return; }
     u8 g = S->gear;                       /* Gang vor dem Kuppeln */
     if (g < 2 || g > 6 || !(C->shift_en & (1 << (g - 2)))) { S->block = B_GEAR; return; }
-    int target = vs * C->ratio[g - 2] / 10;
-    int cap = C->n_max * 32;
-    if (target > cap) target = cap;
+    int target = target_n(g, T_DELAY);
     S->target = target;
     if (target < (int)n + C->band * 8) { S->block = B_TARGET; return; }
     u8 brake = (C->trig & 1) && g > 2 && LV_BLS && LV_BTS && pv <= C->pv_max && S->t_cs >= C->t_dly;
@@ -177,7 +207,7 @@ void zg_task(void)
   }
 
   /* Momentenvorgabe: Verlustmoment + Zuschlag, mit Vorhalt auf die Zieldrehzahl */
-  int target = S->target;
+  int target = target_n(S->gear, T_DELAY + C->t_lead);   /* Ziel zum selben Zeitpunkt wie pred */
   int pred = (int)n + S->rate * C->t_lead / 16;
   int add = 0;
   if (pred < target - C->band * 8) add = C->tq_rise;
