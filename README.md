@@ -111,6 +111,7 @@ All switches are in the XDF category **00 START HERE**. As delivered they are of
 - `c_conf_zg`: 1 = on, 2 = only with the cruise control main switch on
 - 5-speed and 6-speed: the gear is detected from engine speed / vehicle speed using `c_zg_ratio_1..6` (window `c_zg_tol`, default 8 %). No matching gear, no blip
 - Set `c_zg_ratio_6` = 0 for a 5-speed gearbox
+- The target speed follows the vehicle speed every 10 ms during the blip (hard braking), using the fine wheel pulse signal (1/128 km/h); the change per step is limited so that a locking wheel does not make it jump
 - The default ratios are estimates: log first and enter your own values until `zg_gear` is correct in every gear
 
 ### Ignition Cut
