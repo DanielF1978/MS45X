@@ -1,0 +1,25 @@
+<XDFFORMAT version="1.70">
+  <XDFHEADER>
+    <flags>0x1</flags>
+    <fileversion>v1.0</fileversion>
+    <deftitle>Siemens MS45.1 457LO02S 8HP gear patch (MPC)</deftitle>
+    <description>For the internal MPC flash only (448 kB). Requires BN2000 (lc_var_bn2000 = 1). Not for MS45X001. Work in Progress.</description>
+    <author>Daniel_F.</author>
+    <BASEOFFSET offset="0" subtract="0" />
+    <DEFAULTS datasizeinbits="8" sigdigits="1" outputtype="1" signed="0" lsbfirst="0" float="0" />
+    <REGION type="0xFFFFFFFF" startaddress="0x0" size="0x70000" regioncolor="0x0" regionflags="0x0" name="MPC Flash" desc="internal flash" />
+    <CATEGORY index="0x0" name="Patches" />
+  </XDFHEADER>
+  <XDFPATCH uniqueid="0x8B00">
+    <title>8HP gear detection (7th/8th gear)</title>
+    <description>0x0BA raw code 11/12 = 7th/8th gear, reverse = 10. BN2000 only.</description>
+    <CATEGORYMEM index="0" category="1" />
+    <XDFPATCHENTRY name="MPC 0x45EF0" address="0x45EF0" datasize="0x4" patchdata="0006FF80" basedata="00045F40" />
+    <XDFPATCHENTRY name="MPC 0x45EF4" address="0x45EF4" datasize="0x4" patchdata="0006FF88" basedata="00045F40" />
+    <XDFPATCHENTRY name="MPC 0x45F38" address="0x45F38" datasize="0x4" patchdata="3860000A" basedata="38600007" />
+    <XDFPATCHENTRY name="MPC 0x55FB4" address="0x55FB4" datasize="0x4" patchdata="2C05000A" basedata="2C050007" />
+    <XDFPATCHENTRY name="MPC 0x560B4" address="0x560B4" datasize="0x4" patchdata="2C05000A" basedata="2C050007" />
+    <XDFPATCHENTRY name="MPC 0x6AD7C" address="0x6AD7C" datasize="0x4" patchdata="2C1E000A" basedata="2C1E0007" />
+    <XDFPATCHENTRY name="MPC 0x6FF80" address="0x6FF80" datasize="0x10" patchdata="386000074BFD5FC0386000084BFD5FB8" basedata="FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF" />
+  </XDFPATCH>
+</XDFFORMAT>
