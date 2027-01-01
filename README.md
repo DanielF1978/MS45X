@@ -145,6 +145,10 @@ Do not change the stock value of your tune unless the exhaust system was modifie
 ### M3 Cluster LEDs
 - Oil temperature warm-up LEDs and shift lights on the E46 M3 instrument cluster
 
+## 8HP Gear Detection (separate patch)
+
+[`8HP_Gear_Patch/`](8HP_Gear_Patch/) lets the DME recognise 7th and 8th gear of a ZF 8HP on BN2000. It is **not** part of MS45X001 and cannot be combined with it, because it needs `lc_var_bn2000` = 1. Emulator tested only.
+
 ## Safety Guard
 
 If the tune does not match the program, or the switches form a forbidden combination, injection is cut above 1500 rpm. The same applies with `lc_var_bn2000` = 1.
